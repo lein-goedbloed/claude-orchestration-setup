@@ -1,4 +1,4 @@
-# Claude Code orchestrator setup
+# Claude Orchestration Setup
 
 One chat you talk to. A team of cheaper agents that builds. A laptop that never freezes. Measured every week.
 
