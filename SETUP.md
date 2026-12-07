@@ -36,8 +36,15 @@ Derive the limits:
 
 ## 3. Install
 
-Copy everything from this repo's `template/` folder into the project root, including the dot folders:
-`cp -r <this repo>/template/. <project>/` (never `template/*`, which skips `.claude/`). Then:
+Copy the template into the project root, including the dot folders:
+`cp -r <this repo>/template/. <project>/` (never `template/*`, which skips `.claude/`).
+
+If the user installed this as a plugin, the agents and skills come with the plugin: skip the next two lines.
+Otherwise (a downloaded copy), also copy them into the project:
+`mkdir -p <project>/.claude/agents <project>/.claude/skills && cp <this repo>/agents/*.md <project>/.claude/agents/`
+and `cp -r <this repo>/skills/{review-loop,land,autoresearch,closeout} <project>/.claude/skills/` (not `setup`).
+
+Then:
 
 1. `AGENTS.md`: fill every line marked `EDIT` from steps 1 and 2, then delete the `EDIT` markers. Keep the file under
    about 8 KB. Do not add rules a linter, test or hook already enforces.

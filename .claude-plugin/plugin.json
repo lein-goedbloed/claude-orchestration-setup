@@ -1,0 +1,11 @@
+{
+  "name": "orchestration-setup",
+  "displayName": "Orchestration Setup",
+  "version": "1.0.0",
+  "description": "Never waste expensive Claude tokens again: one Opus orchestrator, parallel Sonnet builders and Haiku searchers, fresh Opus reviewers, a memory-safe job queue and a weekly token measurement.",
+  "author": { "name": "Lein AI Systems", "url": "https://github.com/LeinAISystems" },
+  "homepage": "https://github.com/LeinAISystems/claude-orchestration-setup",
+  "repository": "https://github.com/LeinAISystems/claude-orchestration-setup",
+  "license": "MIT",
+  "keywords": ["orchestration", "subagents", "tokens", "review-loop", "multi-agent", "workflow"]
+}

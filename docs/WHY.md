@@ -2,7 +2,7 @@
 
 ## What you pay for
 
-Every turn, a model re-reads its whole context. Over five weeks and 2,320 of our transcripts, models re-read 240 to 350
+Every turn, a model re-reads its whole context. Over five weeks and 2,320 of our transcripts, models re-read 225 to 376
 tokens of cached context for every token they wrote, with a 97 to 99% cache hit rate. The cache works; the cost is
 how big the context is on every turn. So the setup does three things:
 
@@ -47,10 +47,10 @@ again. Five reviews in five weeks, each one found something new:
 | Week | Commits on main | Context re-read per commit | Out-of-memory crashes | Machine freezes | Test files |
 |---|---|---|---|---|---|
 | 1 | 94 | 45.9M | 0 | 0 | 861 |
-| 2 | 138 | 59.9M | 2 | 0 | 1,111 |
-| 3 | 511 | 35.6M | 0 | 1 | 1,257 |
-| 4 | 206 | 43.7M | 0 | 0 | 1,340 |
-| 5 | 243 | 24.0M | 14 | 0 | 1,402 |
+| 2 | 138 | 55.1M | 2 | 0 | 1,111 |
+| 3 | 511 | 25.4M | 0 | 1 | 1,257 |
+| 4 | 206 | 33.2M | 0 | 0 | 1,340 |
+| 5 | 246 | 17.6M | 14 | 0 | 1,402 |
 
 Week 5's crashes were the leaking Windows service and a deliberate stress test, both fixed that week. About one
 commit in nine is a fix, and that share has not gone down: most fixes come from review rounds, before release.
@@ -82,6 +82,6 @@ commit in nine is a fix, and that share has not gone down: most fixes come from 
 | Review loop | Stop at no high and at most one medium; three rounds at most |
 | Orchestrator hand-off | About half its context window |
 | Usage | New work stops at 98% of the weekly limit |
-| Five weeks | 1,192 commits on main; re-reads per commit 45.9M to 24.0M; test files 821 to 1,402; one freeze, none since |
+| Five weeks | 1,195 commits on main; re-reads per commit 45.9M to 17.6M (-62%); test files 821 to 1,402; one freeze, none since |
 
 Start with these, then let your weekly review move them.

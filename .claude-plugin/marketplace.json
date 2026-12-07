@@ -1,0 +1,17 @@
+{
+  "name": "leinaisystems",
+  "owner": {
+    "name": "Lein AI Systems",
+    "url": "https://github.com/LeinAISystems"
+  },
+  "metadata": {
+    "description": "Claude Code plugins from Lein AI Systems: an orchestration setup that keeps contexts small and token use measured."
+  },
+  "plugins": [
+    {
+      "name": "orchestration-setup",
+      "source": "./",
+      "description": "One Opus orchestrator, parallel Sonnet builders, fresh Opus reviewers, a memory-safe job queue and a weekly token measurement."
+    }
+  ]
+}
