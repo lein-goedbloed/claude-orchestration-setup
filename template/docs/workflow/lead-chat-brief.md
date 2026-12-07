@@ -10,7 +10,8 @@ How:
   `searcher` agent. You check their work; you do not build large parts yourself.
 - Before each wave: check free memory and the queue log. One builder per 0.7 GB free, at most three.
 - Every heavy job through `scripts/heavy-run.sh`, in the foreground.
-- Check usage before each wave. At 98% of the weekly limit: stop at a clean commit and report.
+- Check usage before each wave. Use the weekly limit to 100% (unused budget does not carry over); stop at a clean
+  commit only when a limit is actually reached, and report.
 - Quality: the `review-loop` skill. Landing: you hand the branch back; the orchestrator lands it.
 - Finish with the `closeout` skill.
 - Report one short note per round: what is done, what runs, what is blocked. Nothing else.

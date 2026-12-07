@@ -81,7 +81,7 @@ commit in nine is a fix, and that share has not gone down: most fixes come from 
 | Guard | Alarm under 0.3 GB free twice in a row |
 | Review loop | Stop at no high and at most one medium; three rounds at most |
 | Orchestrator hand-off | About half its context window |
-| Usage | New work stops at 98% of the weekly limit |
+| Usage | The weekly limit is used to 100%, at the latest on the last day before the reset |
 | Five weeks | 1,195 commits on main; re-reads per commit 45.9M to 17.6M (-62%); test files 821 to 1,402; one freeze, none since |
 
 Start with these, then let your weekly review move them.

@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.0.1 (2026-12-07)
+
+- Usage rule: use the weekly limit to 100%, at the latest on the last day before the reset (was: stop new work at
+  98%). Unused budget does not carry over. In `template/AGENTS.md`, the lead-chat brief and `docs/WHY.md`.
+
 ## v1.0.0 (2026-12-07)
 
 - Installable as a Claude Code plugin: `/plugin install orchestration-setup --marketplace LeinAISystems/claude-orchestration-setup`,
