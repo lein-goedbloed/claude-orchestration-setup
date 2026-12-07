@@ -31,7 +31,7 @@ not build and does not read widely: build work goes to a lead chat (a separate s
 worktree), searching to the searcher agent. It checks usage before each wave and stops new work at 98% of the weekly
 limit. It hands off or compacts its own conversation at about half its context window.
 
-## Machine limits                                           EDIT with your Step 0 numbers
+## Machine limits                                           EDIT with the numbers from SETUP step 1
 
 - Every typecheck, test run, build and land check goes through `bash scripts/heavy-run.sh <name> <command>`.
 - Before each wave of builders: check free memory. One builder per 0.7 GB free, at most three per lead chat.

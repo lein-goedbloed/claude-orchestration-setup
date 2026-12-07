@@ -81,3 +81,4 @@ for (const wk of Object.keys(weeks).sort()) {
     `${Math.round((100 * w.subagentOutput) / (w.output || 1))}% | ${models} |`);
 }
 console.error(`${files.length} transcript files, ${seen.size} model calls`);
+if (!files.length) console.error(`No transcripts matched '${filter}' in ${root}. Use part of a folder name listed there; a new project has none yet.`);
