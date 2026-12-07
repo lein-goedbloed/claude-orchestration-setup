@@ -1,0 +1,87 @@
+# Why it works
+
+## What you pay for
+
+Every turn, a model re-reads its whole context. Over five weeks and 2,320 of our transcripts, models re-read 240 to 350
+tokens of cached context for every token they wrote, with a 97 to 99% cache hit rate. The cache works; the cost is
+how big the context is on every turn. So the setup does three things:
+
+1. **Keeps contexts small.** Builders get a short, complete brief instead of a long conversation. The orchestrator
+   hands off at half its context. Searches come back as conclusions, not file dumps.
+2. **Puts the writing on cheaper models.** Sonnet builds, Haiku searches. Opus plans and reviews, where judgement pays.
+3. **Stops waking models for nothing.** Code watches the machine and the jobs; a model is only called when a
+   judgement is needed.
+
+## Why each part exists
+
+| Part | Without it |
+|---|---|
+| One loaded rules file | Sessions work without your rules, and you do not notice |
+| Fixed model per role | The expensive model ends up writing most of the code |
+| Lead chats | Every task's reading lands in the orchestrator's context, which it re-reads on every turn |
+| Job queue | Parallel agents run the machine out of memory; tests time out; the machine freezes |
+| Alarm-only guard | A model checking in every few minutes burns the week on "all fine" |
+| Review loop with a stop rule | Reviews run 7 to 11 rounds, or a single reviewer misses what a fresh one sees |
+| One land check per landing | The full suite runs on every round and eats the machine |
+| Floor-first optimisation | Rounds keep changes that do not beat the real minimum |
+| Closeouts | Open ends get lost when a session is archived |
+| Weekly measurement | You optimise on feeling; the weekly usage percentage cannot be compared week to week |
+
+## How we got here
+
+We review the setup from our own data every week: measure, find the single biggest leak, change one thing, measure
+again. Five reviews in five weeks, each one found something new:
+
+1. **Usage.** 68 top-model agents on one audit used about two thirds of that model's week, and nothing came back.
+   Now: waves of about 10 cheaper agents, usage checked first. We also found the rules file was never loaded.
+2. **Memory.** Five building sessions left 0 GB free; a full test run took 83 minutes instead of 24. Then the machine
+   froze with nine sessions and sixteen reviewers open, and ten agents were lost. Now: the queue and agent limits.
+3. **Routing and reviews.** The weekly limit ran dry mid-round, and reviews ran 7 to 11 rounds. Now: fixed models per
+   role and a review loop with a stop rule.
+4. **Shipping and the machine.** A 25-minute test run blocked a small release; a Windows service leaked 8.7 GB. Now:
+   skills, the job queue with a memory gate, the guard.
+5. **Data.** Opus wrote half of all tokens because subagents could not start subagents in our setup; the orchestrator
+   woke up dozens of times a day for nothing; the full land check took 47 minutes and 44% of machine time. Now: lead
+   chats, the alarm-only guard, one affected-only land check per landing.
+
+| Week | Commits on main | Context re-read per commit | Out-of-memory crashes | Machine freezes | Test files |
+|---|---|---|---|---|---|
+| 1 | 94 | 45.9M | 0 | 0 | 861 |
+| 2 | 138 | 59.9M | 2 | 0 | 1,111 |
+| 3 | 511 | 35.6M | 0 | 1 | 1,257 |
+| 4 | 206 | 43.7M | 0 | 0 | 1,340 |
+| 5 | 243 | 24.0M | 14 | 0 | 1,402 |
+
+Week 5's crashes were the leaking Windows service and a deliberate stress test, both fixed that week. About one
+commit in nine is a fix, and that share has not gone down: most fixes come from review rounds, before release.
+
+## Mistakes we made, so you can skip them
+
+| What we did | What it cost | What we do now |
+|---|---|---|
+| 68 top-model agents at once on one audit | Two thirds of that model's week, nothing usable back | Waves of about 10 cheaper agents, usage checked first; the same audit then cost about 1% per wave |
+| Rules file not imported | Weeks of sessions without the rules | Step 1, and ask the session to quote a rule |
+| Nine sessions plus sixteen reviewers at once | Machine freeze, ten agents lost | Step 4 and the agent limits |
+| Reviews with no stop rule | 7 to 11 rounds per change | Stop rule, three rounds at most |
+| Opus subagents told to use Sonnet (nesting was off for us) | Opus built everything itself | Lead chats (Step 3) |
+| A model checking in every few minutes | Dozens of turns a day on a 300k context, no decision in any | Alarm-only guard (Step 5) |
+| Full test suite on every round | 47 minutes a run, 44% of all machine time, 10 of 15 runs red | One check per landing, affected-only, nightly full |
+| Orchestrator compacted at 92% | Every late turn re-read a huge context | Hand off at about half |
+
+---
+
+## Our numbers, as a reference
+
+| | Ours |
+|---|---|
+| Machine | Laptop, about 6 GB usable memory, 4 cores |
+| Builders | One per 0.7 GB free, three per lead chat at most |
+| Lead chats | Two at once; four live agents in total |
+| Queue | One slot; a job starts at 0.7 GB free |
+| Guard | Alarm under 0.3 GB free twice in a row |
+| Review loop | Stop at no high and at most one medium; three rounds at most |
+| Orchestrator hand-off | About half its context window |
+| Usage | New work stops at 98% of the weekly limit |
+| Five weeks | 1,192 commits on main; re-reads per commit 45.9M to 24.0M; test files 821 to 1,402; one freeze, none since |
+
+Start with these, then let your weekly review move them.
