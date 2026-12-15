@@ -1,11 +1,11 @@
 {
   "name": "leinaisystems",
   "owner": {
-    "name": "Lein AI Systems",
-    "url": "https://github.com/LeinAISystems"
+    "name": "Lein Goedbloed",
+    "url": "https://github.com/lein-goedbloed"
   },
   "metadata": {
-    "description": "Claude Code plugins from Lein AI Systems: an orchestration setup that keeps contexts small and token use measured."
+    "description": "Claude Code plugins by Lein Goedbloed: an orchestration setup that keeps contexts small and token use measured."
   },
   "plugins": [
     {

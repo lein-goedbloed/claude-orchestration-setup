@@ -12,7 +12,7 @@ shows where every token went.
 In Claude Code (2.1.275 or later):
 
 ```
-/plugin install orchestration-setup --marketplace LeinAISystems/claude-orchestration-setup
+/plugin install orchestration-setup --marketplace lein-goedbloed/claude-orchestration-setup
 ```
 
 Then, in your project, run `/orchestration-setup:setup`. It measures your machine, asks what your product is and
@@ -21,7 +21,7 @@ what must never break, and installs the rules and scripts in about an hour, most
 <details><summary>Older Claude Code, or without plugins</summary>
 
 ```
-/plugin marketplace add LeinAISystems/claude-orchestration-setup
+/plugin marketplace add lein-goedbloed/claude-orchestration-setup
 /plugin install orchestration-setup@leinaisystems
 ```
 
@@ -35,7 +35,7 @@ One file, no setup. It reads your own Claude Code transcripts and prints a table
 re-read, re-reads per written token, re-reads per commit, and the share per model.
 
 ```
-curl -O https://raw.githubusercontent.com/LeinAISystems/claude-orchestration-setup/main/template/scripts/weekly-usage.mjs
+curl -O https://raw.githubusercontent.com/lein-goedbloed/claude-orchestration-setup/main/template/scripts/weekly-usage.mjs
 node weekly-usage.mjs <part-of-your-project-folder-name> 2
 ```
 
