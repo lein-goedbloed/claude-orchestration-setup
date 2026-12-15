@@ -51,9 +51,10 @@ Then:
 2. `CLAUDE.md`: if one existed, keep it and add the `@AGENTS.md` import line.
 3. `.claude/settings.json`: merge the `permissions.deny` list into an existing file. On Windows, add a
    `PowerShell(...)` rule for each command, for example `"PowerShell(git push --force*)"` (Bash rules do not cover the
-   PowerShell tool). Add the user's own dangerous commands (database resets, production deploys).
-4. `scripts/land-check.sh`: edit only the block marked EDIT at the top: `RISKY` and the four commands (leave one
-   empty to skip it). Keep the logic below it.
+   PowerShell tool). Add the user's own dangerous commands (database resets, production deploys). Then prove the guard
+   fires: see Guard probe in step 4.
+4. `scripts/land-check.sh`: edit only the block marked EDIT at the top: `RISKY` and the commands (leave one
+   empty to skip it; `RERUN_ONE` reruns one test file alone). Keep the logic below it.
 5. `scripts/heavy-run.sh`: set the default in the line `MIN="${MIN_FREE_GB:-0.7}"`. Then
    `mkdir -p ~/.agent-ops && echo 1 > ~/.agent-ops/slots` (the folder moves if `AGENT_OPS` is set).
 6. The user's settings file `~/.claude/settings.json`: add `"cleanupPeriodDays": 365` (merge, do not overwrite), so
@@ -74,8 +75,26 @@ Each check must pass; report the result of every one.
 5. From the main session, ask a builder subagent to start a searcher subagent, then check the transcript: note
    whether nesting works on this version. If you cannot run this (you are a subagent yourself), write "not
    testable here". Either way the setup does not change: lead chats work with or without nesting.
-6. Run `sleep 5` as a background command: note whether the session is told when it exits. If not, tell the user the
+6. Guard probe. A guard that was never seen blocking is not a guard: a hook that cannot start (wrong path, wrong
+   working directory) fails open without a word. In a throwaway folder (never the project), install the same kind of
+   guard you just set up with a harmless rule: a hook (or deny rule) that blocks any command containing a marker such
+   as `GUARDPROBE-7391`. Start a session there and ask the agent to run `echo GUARDPROBE-7391`. It must be blocked.
+   If it runs, fix the hook path and working directory before going on. Delete the folder afterwards.
+7. Run `sleep 5` as a background command: note whether the session is told when it exits. If not, tell the user the
    guard must be checked by hand after an alert.
+
+## Cloud development (optional)
+
+Use it when many builders should run in parallel, or when you work away from the machine (Claude Code on the web).
+
+- A cloud session works on its own branch, pushes only that branch, and writes its report into the repo.
+- Never main, never a database change, never a deploy.
+- The local orchestrator reads the report, reviews, lands and ships.
+- The owner may brief cloud sessions directly, so the orchestrator reads their pushed report before assigning work and
+  never overrides it.
+- Measurement: cloud commits show up in git, not in local transcripts. Run `node scripts/weekly-usage.mjs <filter> 2`
+  (Tuesday weeks) inside the repo: it splits local and cloud commits (env `CLOUD_COMMITTER`, default
+  `noreply@anthropic.com`; `REF`, default HEAD). Judge cloud weeks by re-reads per written token, not per commit.
 
 ## 5. Hand over
 

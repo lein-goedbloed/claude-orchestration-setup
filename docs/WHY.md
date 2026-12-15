@@ -2,7 +2,7 @@
 
 ## What you pay for
 
-Every turn, a model re-reads its whole context. Over five weeks and 2,320 of our transcripts, models re-read 225 to 376
+Every turn, a model re-reads its whole context. Over six weeks of our own transcripts, models re-read 256 to 376
 tokens of cached context for every token they wrote, with a 97 to 99% cache hit rate. The cache works; the cost is
 how big the context is on every turn. So the setup does three things:
 
@@ -44,16 +44,18 @@ again. Five reviews in five weeks, each one found something new:
    woke up dozens of times a day for nothing; the full land check took 47 minutes and 44% of machine time. Now: lead
    chats, the alarm-only guard, one affected-only land check per landing.
 
-| Week | Commits on main | Context re-read per commit | Out-of-memory crashes | Machine freezes | Test files |
-|---|---|---|---|---|---|
-| 1 | 94 | 45.9M | 0 | 0 | 861 |
-| 2 | 138 | 55.1M | 2 | 0 | 1,111 |
-| 3 | 511 | 25.4M | 0 | 1 | 1,257 |
-| 4 | 206 | 33.2M | 0 | 0 | 1,340 |
-| 5 | 246 | 17.6M | 14 | 0 | 1,402 |
+| Week from | Local commits | Cloud commits | Re-reads per local commit | Re-reads per written token |
+|---|---|---|---|---|
+| 11-03 | 94 | 0 | 45.0M | 308 |
+| 11-10 | 138 | 0 | 55.1M | 256 |
+| 11-17 | 511 | 0 | 25.4M | 376 |
+| 11-24 | 206 | 0 | 32.9M | 328 |
+| 12-01 | 251 | 0 | 15.4M | 304 |
+| 12-08 | 94 | 364 | 32.7M | 276 |
 
-Week 5's crashes were the leaking Windows service and a deliberate stress test, both fixed that week. About one
-commit in nine is a fix, and that share has not gone down: most fixes come from review rounds, before release.
+Method and reading: see the README. Cloud sessions leave no local transcript, so judge cloud weeks by re-reads per
+written token. About one commit in nine is a fix, and that share has not gone down: most fixes come from review
+rounds, before release.
 
 ## Mistakes we made, so you can skip them
 
@@ -82,6 +84,6 @@ commit in nine is a fix, and that share has not gone down: most fixes come from 
 | Review loop | Stop at no high and at most one medium; three rounds at most |
 | Orchestrator hand-off | About half its context window |
 | Usage | The weekly limit is used to 100%, at the latest on the last day before the reset |
-| Five weeks | 1,195 commits on main; re-reads per commit 45.9M to 17.6M (-62%); test files 821 to 1,402; one freeze, none since |
+| Six weeks | Re-reads per local commit 45.0M to 15.4M (-66%, to the last fully local week); per written token 308 to 276; test files 897 to 2,128 |
 
 Start with these, then let your weekly review move them.

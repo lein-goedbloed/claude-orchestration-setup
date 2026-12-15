@@ -3,7 +3,7 @@
 **Never waste expensive Claude tokens again.**
 
 Most of a Claude Code bill is not the code it writes. It is the context it re-reads: for every token our models
-wrote, they re-read 225 to 376 tokens of context. This setup keeps contexts small and puts the writing on cheaper
+wrote, they re-read 256 to 376 tokens of context. This setup keeps contexts small and puts the writing on cheaper
 models: one Opus orchestrator plans, parallel Sonnet builders build, fresh Opus reviewers check, and a weekly script
 shows where every token went.
 
@@ -36,29 +36,40 @@ re-read, re-reads per written token, re-reads per commit, and the share per mode
 
 ```
 curl -O https://raw.githubusercontent.com/LeinAISystems/claude-orchestration-setup/main/template/scripts/weekly-usage.mjs
-node weekly-usage.mjs <part-of-your-project-folder-name>
+node weekly-usage.mjs <part-of-your-project-folder-name> 2
 ```
 
-Run it inside your git repo to get the commit columns. Read-only: it never prints message text.
+The `2` starts weeks on Tuesday, when the plan's weekly limit resets. Run it inside your git repo to get the commit
+columns (local versus cloud commits). Read-only: it never prints message text.
 
-## Five weeks of our data
+## Six weeks of our data
 
 We build a full commerce app with one person on a laptop with about 6 GB of usable memory.
 
-| Week | Commits on main | Context re-read per commit | Re-reads per written token |
-|---|---|---|---|
-| 1 | 94 | 45.9M | 296 |
-| 2 | 138 | 55.1M | 256 |
-| 3 | 511 | 25.4M | 376 |
-| 4 | 206 | 33.2M | 326 |
-| 5 | 246 | 17.6M | 225 |
+| Week from | Local commits | Cloud commits | Re-reads per local commit | Re-reads per written token |
+|---|---|---|---|---|
+| 11-03 | 94 | 0 | 45.0M | 308 |
+| 11-10 | 138 | 0 | 55.1M | 256 |
+| 11-17 | 511 | 0 | 25.4M | 376 |
+| 11-24 | 206 | 0 | 32.9M | 328 |
+| 12-01 | 251 | 0 | 15.4M | 304 |
+| 12-08 | 94 | 364 | 32.7M | 276 |
 
-- Context re-read per commit: **45.9M to 17.6M (-62%)** from week one to week five. Commits are a rough unit (a week of
-  many small commits looks cheaper), but the direction holds.
-- Test files: 821 to 1,402. One machine freeze, in week three. None since.
-- Every model call counted once, even when resumed sessions repeat it in several transcript files.
+Method: only the transcripts of the project's own folders; weeks from Tuesday 00:00 UTC; every model call counted
+once; commits are non-merge commits on main by commit date, split local versus cloud. Cloud sessions leave no
+transcript on the machine, so their tokens are not in the table.
 
-Why each part exists, the five weekly reviews that shaped it, and the mistakes we made: [docs/WHY.md](docs/WHY.md).
+- Re-reads per local commit fell **45.0M to 15.4M (-66%)** from the first week to the last fully local week (12-01).
+- Re-reads per written token, which does not depend on commits, fell **308 to 276 (-10%)** over six weeks.
+- The week from 12-08 is not comparable per commit. 364 of its 458 commits came from cloud sessions whose tokens are
+  not visible locally. The local sessions mostly planned, reviewed and landed that work, so local cost per commit rose
+  to 32.7M. That orchestration overhead is the next thing to cut.
+- Test files on main across all runners: 897 on 11-03, 1,655 on 12-01, 2,128 on 12-15.
+- Why v1.0 showed other numbers: it also counted the transcripts of a second project in the same folder filter (no
+  commits there). Counted that way, the v1.0 figures come back exactly; the new method counts only the project whose
+  commits it divides by.
+
+Why each part exists, the weekly reviews that shaped it, and the mistakes we made: [docs/WHY.md](docs/WHY.md).
 
 ## What you get
 
@@ -80,7 +91,7 @@ you
 | `template/scripts/heavy-run.sh` | Job queue: heavy jobs wait for a slot and enough free memory |
 | `template/scripts/guard.sh` | Watches the machine with plain code, wakes the model only on a real alarm |
 | `template/scripts/land-check.sh` | One check per landing, only the affected tests unless a risky path changed |
-| `template/scripts/weekly-usage.mjs` | Tokens per week and model, re-reads per commit, from your own transcripts |
+| `template/scripts/weekly-usage.mjs` | Tokens per week and model, re-reads per local and cloud commit, from your own transcripts |
 | `template/docs/workflow/` | Lead-chat brief, weekly review prompt, closeouts |
 
 ## Updates

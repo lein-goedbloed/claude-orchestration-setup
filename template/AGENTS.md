@@ -31,6 +31,14 @@ not build and does not read widely: build work goes to a lead chat (a separate s
 worktree), searching to the searcher agent. It checks usage before each wave and uses the weekly limit to 100%: at the latest on the last
 day before the reset, unused budget is put on the top-priority work, because it does not carry over. It hands off or compacts its own conversation at about half its context window.
 
+## Cloud development                                        optional: many parallel builders, or away from the machine
+
+- A cloud session (Claude Code on the web) works on its own branch, pushes only that branch, and writes its report
+  into the repo.
+- Never main, never a database change, never a deploy.
+- The orchestrator reads the report, reviews, lands and ships. The owner may brief cloud sessions directly: read their
+  pushed report before assigning work, and never override it.
+
 ## Machine limits                                           EDIT with the numbers from SETUP step 1
 
 - Every typecheck, test run, build and land check goes through `bash scripts/heavy-run.sh <name> <command>`.

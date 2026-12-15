@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.1.0 (2026-12-15)
+
+1. README data recounted with one method (project's own transcripts only, Tuesday weeks, every call once, local and
+   cloud commits apart): six weeks, re-reads per local commit 45.0M to 15.4M. Explains why the v1.0 numbers differed.
+   `weekly-usage.mjs` splits local and cloud commits (`REF`, `CLOUD_COMMITTER`).
+2. Cloud development: rules in `SETUP.md` and `template/AGENTS.md`, and how to measure cloud weeks.
+3. Guard probe in `SETUP.md`: prove the command guard blocks a marker command end to end in a throwaway folder.
+4. Land check: when the runner exits non-zero while every test passed, it prints the error summary, reruns that file
+   alone once and records `PASS (flaky: file)` if clean (`template/scripts/land-check.sh`, land skill).
+
 ## v1.0.1 (2026-12-07)
 
 - Usage rule: use the weekly limit to 100%, at the latest on the last day before the reset (was: stop new work at

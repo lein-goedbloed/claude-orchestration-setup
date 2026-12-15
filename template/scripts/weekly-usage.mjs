@@ -1,5 +1,5 @@
 // weekly-usage.mjs: tokens per week and per model from your Claude Code transcripts. Read-only.
-// Usage: node scripts/weekly-usage.mjs [project-filter] [week-start-day 0-6, default 1 = Monday]
+// Usage: node scripts/weekly-usage.mjs [project-filter] [week-start-day 0-6, default 1 = Monday]  (env: REF=main, CLOUD_COMMITTER)
 // Run it inside your git repo to also get commits per week and re-reads per commit.
 import { createReadStream, readdirSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
@@ -60,25 +60,34 @@ for (const [file, project] of files) {
   }
 }
 
-const commits = {};
+// Commits: non-merge commits reachable from REF (default HEAD), by commit date. Cloud sessions (Claude Code on the web)
+// commit as CLOUD_COMMITTER and leave no transcript on this machine, so their tokens are not counted here: re-reads per
+// commit divides by local commits only.
+const ref = process.env.REF || 'HEAD';
+const cloudCommitter = (process.env.CLOUD_COMMITTER || 'noreply@anthropic.com').toLowerCase();
+const commits = {}; const cloudCommits = {};
 try {
-  for (const d of execSync('git log --no-merges --format=%cI', { encoding: 'utf8', maxBuffer: 1 << 26 }).split('\n')) {
+  for (const line of execSync(`git log ${ref} --no-merges --format=%cI%x09%ce`, { encoding: 'utf8', maxBuffer: 1 << 26 }).split('\n')) {
+    const [d, email = ''] = line.split('\t');
     const wk = d && weekOf(d);
-    if (wk) commits[wk] = (commits[wk] ?? 0) + 1;
+    if (!wk) continue;
+    if (email.toLowerCase() === cloudCommitter) cloudCommits[wk] = (cloudCommits[wk] ?? 0) + 1;
+    else commits[wk] = (commits[wk] ?? 0) + 1;
   }
 } catch { /* not in a git repo: no commit columns */ }
 
 const M = (n) => (n / 1e6).toFixed(1) + 'M';
-console.log('| Week | Calls | Written (output) | Cache writes | Cache re-reads | Re-reads per written token | Commits | Re-reads per commit | Subagent share | Written per model |');
-console.log('|---|---|---|---|---|---|---|---|---|---|');
+console.log('| Week | Calls | Written (output) | Cache writes | Cache re-reads | Re-reads per written token | Local commits | Cloud commits | Re-reads per local commit | Subagent share | Written per model |');
+console.log('|---|---|---|---|---|---|---|---|---|---|---|');
 for (const wk of Object.keys(weeks).sort()) {
   const w = weeks[wk];
   const c = commits[wk] ?? 0;
   const models = Object.entries(w.byModel).sort((a, b) => b[1] - a[1])
     .map(([k, v]) => `${k} ${Math.round((100 * v) / (w.output || 1))}%`).join(', ');
   console.log(`| ${wk} | ${w.calls} | ${M(w.output)} | ${M(w.cacheWrite)} | ${(w.cacheRead / 1e9).toFixed(2)}B | ` +
-    `${Math.round(w.cacheRead / (w.output || 1))} | ${c || '-'} | ${c ? M(w.cacheRead / c) : '-'} | ` +
+    `${Math.round(w.cacheRead / (w.output || 1))} | ${c || '-'} | ${cloudCommits[wk] || '-'} | ${c ? M(w.cacheRead / c) : '-'} | ` +
     `${Math.round((100 * w.subagentOutput) / (w.output || 1))}% | ${models} |`);
 }
 console.error(`${files.length} transcript files, ${seen.size} model calls`);
+if (Object.keys(cloudCommits).length) console.error(`Cloud commits (committer ${cloudCommitter}) have no transcript here: their tokens are not in this table, and they are left out of re-reads per local commit.`);
 if (!files.length) console.error(`No transcripts matched '${filter}' in ${root}. Use part of a folder name listed there; a new project has none yet.`);
