@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.3.0 (2026-12-20)
+
+1. Effort per role, set explicitly: builder Sonnet medium (high when risky), searcher Haiku medium, reviewer Opus
+   high (xhigh for money and security), orchestrator Opus high. Before, the agents ran at whatever the session's
+   default was.
+2. Escalation ladder: Sonnet medium, Sonnet high, Opus high, Fable high (hardest long-horizon work only).
+3. `model-routing.md` holds the benchmark facts behind the defaults, each with its Anthropic source, checked
+   2026-12-20.
+4. Closeouts record effort per role and the session's tokens, so the weekly review can tell levels apart.
+
 ## v1.2.0 (2026-12-20)
 
 1. The orchestrator runs on Opus at high effort (README and SETUP said medium; we run high).

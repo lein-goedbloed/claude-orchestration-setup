@@ -77,15 +77,15 @@ Why each part exists, the weekly reviews that shaped it, and the mistakes we mad
 you
  └── orchestrator        one chat, Opus, high effort. Plans, briefs, lands, reports. Never builds.
       ├── lead chat A    one separate session per task, in its own git worktree
-      │    ├── builder   Sonnet, several in parallel, split by file set
-      │    ├── searcher  Haiku, reads code and docs, returns conclusions
-      │    └── reviewer  Opus, fresh context, reviews the change cold
+      │    ├── builder   Sonnet, medium effort (high when risky), in parallel, split by file set
+      │    ├── searcher  Haiku, medium effort, reads code and docs, returns conclusions
+      │    └── reviewer  Opus, high effort (xhigh for money and security), fresh context
       └── lead chat B    at most two at once
 ```
 
 | Part | What it does |
 |---|---|
-| `agents/` | Builder (Sonnet), searcher (Haiku), reviewer (Opus) |
+| `agents/` | Builder (Sonnet, medium), searcher (Haiku, medium), reviewer (Opus, high) |
 | `skills/` | Review loop with a stop rule, landing, measure-and-keep optimisation, closeout, setup |
 | `template/AGENTS.md` | One short rule set that every session actually loads (via `CLAUDE.md`) |
 | `template/scripts/heavy-run.sh` | Job queue: heavy jobs wait for a slot and enough free memory |
@@ -103,11 +103,15 @@ setup does not trust the cheap model; it checks it, and it keeps the data:
   checks every change before it lands. Only the writing runs on Sonnet.
 - **The review loop has a stop rule.** No high finding and at most one medium, three rounds at most. Before that rule,
   our reviews ran 7 to 11 rounds.
-- **A fix that fails review twice goes one model up**, from Sonnet to Opus, and the closeout records it.
+- **A fix that fails review twice goes one step up a ladder:** Sonnet medium, Sonnet high, Opus high, and Fable high
+  only for the hardest long-horizon work. The closeout records every step.
 - **The setup learns from that.** Every closeout records the kind of task, the models, the review rounds and any
-  escalation. The weekly review turns that into a starting model per kind of task
+  escalation. The weekly review turns that into a starting level per kind of task
   ([`model-routing.md`](template/docs/workflow/model-routing.md)): a kind that keeps escalating starts on Opus, and one
-  that has not escalated for three weeks starts on Sonnet again.
+  that has not escalated for three weeks starts one step lower again.
+- **The defaults come from Anthropic's benchmarks,** with sources, in the same file: Sonnet 5.5 is close to Opus 5.5
+  at coding for half the price, scores lower at max effort than at xhigh, and Fable 5.2 leads only on the hardest
+  long tasks.
 
 Keep your own data. Without closeouts and `weekly-usage.mjs`, you cannot tell whether a cheaper model saves tokens or
 spends them twice.

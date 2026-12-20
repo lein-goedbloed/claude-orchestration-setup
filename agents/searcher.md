@@ -2,6 +2,7 @@
 name: searcher
 description: Read-only search of code, docs and logs. Use when an answer means reading many files and only the conclusion matters.
 model: haiku
+effort: medium
 tools: Read, Grep, Glob
 ---
 

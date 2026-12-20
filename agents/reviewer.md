@@ -2,6 +2,7 @@
 name: reviewer
 description: Independent review of a finished change. Use with a fresh context: give it the diff and the requirement, never the builder's reasoning.
 model: opus
+effort: high
 tools: Read, Grep, Glob, Bash
 ---
 

@@ -1,29 +1,56 @@
 # Model routing
 
-The orchestrator reads this file before every brief and names the starting model for each role in it. The weekly
-review changes it from your closeouts, so the setup learns which model each kind of task really needs.
+The orchestrator reads this file before every brief and names the model and effort for each role in it. The weekly
+review changes it from your closeouts, so the setup learns which level each kind of task really needs. Defaults come
+from the benchmarks below. Your own data overrides them.
 
 ## Defaults
 
-| Role | Model | Effort |
-|---|---|---|
-| Orchestrator | Opus | high |
-| Builder | Sonnet | default |
-| Searcher | Haiku | default |
-| Reviewer | Opus | default |
+| Role | Model | Effort | Set in |
+|---|---|---|---|
+| Orchestrator | Opus 5.5 | high | `/effort high` in the orchestrator chat |
+| Builder | Sonnet 5.5 | medium | `agents/builder.md` |
+| Builder, risky (money, sign-in, data isolation, migrations, critical path) | Sonnet 5.5 | high | the brief says so; start the builder with effort `high` |
+| Searcher | Haiku 5.5 | medium | `agents/searcher.md` |
+| Reviewer | Opus 5.5 | high | `agents/reviewer.md` |
+| Reviewer, money, security, data isolation | Opus 5.5 | xhigh | the brief says so; start the reviewer with effort `xhigh` |
 
-## Escalation (during a task)
+Never `max` for builders: Anthropic reports that Sonnet 5.5 scores lower at max than at xhigh. The environment variable
+`CLAUDE_CODE_EFFORT_LEVEL` overrides the agent files: leave it unset.
 
-- A builder's fix that fails review twice goes one step up: the next fix runs on an Opus builder (start the `builder`
-  agent with model `opus`). Never more than one step at a time.
-- A task that is still open after the review loop's three rounds goes to the owner, not to a bigger model.
-- Every escalation is written in the closeout: what, from which model to which, and why.
+## Escalation ladder
 
-## Starting models by kind of task (learned)
+A fix that fails review twice goes one step up. Never skip a step; write every step and its reason in the closeout.
 
-The weekly review fills this table. A kind of task that escalated twice in recent weeks starts on the stronger model.
-A kind that has not escalated for three weeks starts one step lower again. Cheap is the default; it has to be earned
-away, with data.
+1. Sonnet 5.5, medium
+2. Sonnet 5.5, high
+3. Opus 5.5, high
+4. Fable 5.2, high: only for the hardest long-horizon work (architecture across many systems, a problem steps 1 to 3
+   could not solve)
+
+A task still open after the review loop's three rounds goes to the owner, not further up.
+
+## Why these defaults: the benchmarks (checked 2026-12-20)
+
+| Fact | Source |
+|---|---|
+| Sonnet 5.5 is close to Opus 5.5 at coding for half the price per token: Terminal-Bench 4.0 70.6% vs 66.4%, CursorBench 4.0 55.5% vs 57.8% | [Sonnet 5.5](https://www.anthropic.com/news/claude-sonnet-5-5), [Opus 5.5](https://www.anthropic.com/news/claude-opus-5-5) |
+| Sonnet 5.5 in agentic coding: "start with `medium` for well-specified tasks and move to `high` for harder or longer ones"; xhigh or max only where your evals show a gain | [Effort](https://platform.claude.com/docs/en/build-with-claude/effort) |
+| Sonnet 5.5 scores lower at max effort than at xhigh | [Sonnet 5.5](https://www.anthropic.com/news/claude-sonnet-5-5) |
+| Opus 5.5 at its default (medium) scores 54.6% on FrontierCode 1.1 for about a fifth of the cost per task of the strongest rival at max; on CursorBench 4.0 medium scores 52.5% against 57.8% in the launch table, so effort matters more on some kinds of task | [Opus 5.5](https://www.anthropic.com/news/claude-opus-5-5) |
+| Fable 5.2 leads on the hardest long tasks: FrontierSWE v2 69.9% vs Opus 5.5 62.3%, Terminal-Bench-Science 74.6% vs 58.7%; at medium it matches Opus 5.5's top WANDR score for about 40% of the cost per task | [Fable 5.2](https://www.anthropic.com/claude-fable-and-mythos-5-2) |
+| Haiku 5.5 is weak at agent work (Terminal-Bench 4.0 39.2%), and "more likely to skip a search, stop early, or skip a check at `low`" | [Haiku 5.5](https://www.anthropic.com/news/claude-haiku-5-5), [Effort](https://platform.claude.com/docs/en/build-with-claude/effort) |
+| Default effort in the API: Fable 5.2 high, Opus 5.5 medium, Sonnet 5.5 high, Haiku 5.5 medium. In Claude Code, Sonnet 5.5 defaults to medium | [Models](https://platform.claude.com/docs/en/models/overview), [Sonnet 5.5](https://www.anthropic.com/news/claude-sonnet-5-5) |
+| Prices per 1M tokens, input / output: Fable 5.2 $8 / $40, Opus 5.5 $4 / $20, Sonnet 5.5 $2 / $10, Haiku 5.5 $0.10 / $0.50 (prompts up to 100K tokens; over that $0.50 / $2.50) | [Pricing](https://platform.claude.com/docs/en/about-claude/pricing) |
+
+Benchmarks are averages over other people's tasks: they set the starting point, not the answer for your project.
+Check this table again when a new model comes out.
+
+## Starting levels by kind of task (learned)
+
+The weekly review fills this table from the closeouts. A kind of task that escalated twice in recent weeks starts one
+step up the ladder. A kind that has not escalated for three weeks starts one step lower again, never below the
+default. Cheap is the default; it has to be earned away, with data.
 
 | Kind of task | Builder starts on | Since | Evidence (closeouts) |
 |---|---|---|---|

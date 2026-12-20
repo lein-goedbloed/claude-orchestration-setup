@@ -9,8 +9,8 @@ description: Build a feature, then independent review rounds until it holds. Req
    AGENTS.md rules, user experience, tests that really assert. Give each the diff and the requirement only.
 3. Verify every finding at the source. Only verified findings count.
 4. Fix verified high and medium findings on the reviewer's plan, by a builder. Check the fix against the plan.
-   Machine checks again. Lows: fix when cheap, else list them. A fix that fails review twice goes one model up
-   (`docs/workflow/model-routing.md`, Escalation); write it in the closeout.
+   Machine checks again. Lows: fix when cheap, else list them. A fix that fails review twice goes one level up the
+   ladder in `docs/workflow/model-routing.md`; write it in the closeout.
 5. Next round: one fresh reviewer on the whole change plus the fix diff.
 6. Stop when a round finds no verified high and at most one verified medium (fix that one, no new round).
    Cap: three rounds. Whatever is still open goes to the owner as a decision.

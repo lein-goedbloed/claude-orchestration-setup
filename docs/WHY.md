@@ -83,7 +83,8 @@ rounds, before release.
 | Guard | Alarm under 0.3 GB free twice in a row |
 | Review loop | Stop at no high and at most one medium; three rounds at most |
 | Orchestrator | Opus, high effort |
-| Escalation | A fix that fails review twice goes one model up; the weekly review sets the starting model per kind of task |
+| Effort | Builder Sonnet medium (high when risky), searcher Haiku medium, reviewer Opus high (xhigh for money and security) |
+| Escalation | A fix that fails review twice goes one step up the ladder; the weekly review sets the starting level per kind of task |
 | Orchestrator hand-off | About half its context window |
 | Usage | The weekly limit is used to 100%, at the latest on the last day before the reset |
 | Six weeks | Re-reads per local commit 45.0M to 15.4M (-66%, to the last fully local week); per written token 308 to 276; test files 897 to 2,128 |
