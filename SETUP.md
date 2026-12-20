@@ -101,7 +101,7 @@ Use it when many builders should run in parallel, or when you work away from the
 Tell the user, in under 15 lines:
 
 - What was installed and the limits you set (with the measurements behind them).
-- How to work from now on: talk to one chat (the orchestrator, Opus, `/effort medium`); for each task it writes a
+- How to work from now on: talk to one chat (the orchestrator, Opus, `/effort high`); for each task it writes a
   brief from `docs/workflow/lead-chat-brief.md`; start a lead chat per task with `claude --worktree <task>` and paste
   the brief (or let the orchestrator start it, if your app allows that).
 - Start the guard in the orchestrator: `bash scripts/guard.sh` as a background command.

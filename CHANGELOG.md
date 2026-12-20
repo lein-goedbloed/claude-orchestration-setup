@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.2.0 (2026-12-20)
+
+1. The orchestrator runs on Opus at high effort (README and SETUP said medium; we run high).
+2. Escalation and learned routing: a fix that fails review twice goes one model up; closeouts record the kind of task,
+   models, review rounds and escalations; the weekly review sets the starting model per kind of task in the new
+   `template/docs/workflow/model-routing.md`, which every brief reads.
+3. README: a section on the "cheaper models just need ten tries" objection.
+
 ## v1.1.0 (2026-12-15)
 
 1. README data recounted with one method (project's own transcripts only, Tuesday weeks, every call once, local and

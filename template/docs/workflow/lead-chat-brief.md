@@ -12,6 +12,7 @@ How:
 - Every heavy job through `scripts/heavy-run.sh`, in the foreground.
 - Check usage before each wave. Use the weekly limit to 100% (unused budget does not carry over); stop at a clean
   commit only when a limit is actually reached, and report.
-- Quality: the `review-loop` skill. Landing: you hand the branch back; the orchestrator lands it.
+- Models: the starting model per role from `docs/workflow/model-routing.md`. Quality: the `review-loop` skill.
+  Landing: you hand the branch back; the orchestrator lands it.
 - Finish with the `closeout` skill.
 - Report one short note per round: what is done, what runs, what is blocked. Nothing else.

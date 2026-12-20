@@ -75,7 +75,7 @@ Why each part exists, the weekly reviews that shaped it, and the mistakes we mad
 
 ```
 you
- └── orchestrator        one chat, Opus, medium effort. Plans, briefs, lands, reports. Never builds.
+ └── orchestrator        one chat, Opus, high effort. Plans, briefs, lands, reports. Never builds.
       ├── lead chat A    one separate session per task, in its own git worktree
       │    ├── builder   Sonnet, several in parallel, split by file set
       │    ├── searcher  Haiku, reads code and docs, returns conclusions
@@ -93,6 +93,24 @@ you
 | `template/scripts/land-check.sh` | One check per landing, only the affected tests unless a risky path changed |
 | `template/scripts/weekly-usage.mjs` | Tokens per week and model, re-reads per local and cloud commit, from your own transcripts |
 | `template/docs/workflow/` | Lead-chat brief, weekly review prompt, closeouts |
+
+## "Cheaper models just need ten tries"
+
+Sometimes they do. A cheap model that needs ten rounds costs more than a strong one that gets it right once. So the
+setup does not trust the cheap model; it checks it, and it keeps the data:
+
+- **The thinking runs on Opus at high effort.** The orchestrator plans and briefs; an Opus reviewer with a fresh context
+  checks every change before it lands. Only the writing runs on Sonnet.
+- **The review loop has a stop rule.** No high finding and at most one medium, three rounds at most. Before that rule,
+  our reviews ran 7 to 11 rounds.
+- **A fix that fails review twice goes one model up**, from Sonnet to Opus, and the closeout records it.
+- **The setup learns from that.** Every closeout records the kind of task, the models, the review rounds and any
+  escalation. The weekly review turns that into a starting model per kind of task
+  ([`model-routing.md`](template/docs/workflow/model-routing.md)): a kind that keeps escalating starts on Opus, and one
+  that has not escalated for three weeks starts on Sonnet again.
+
+Keep your own data. Without closeouts and `weekly-usage.mjs`, you cannot tell whether a cheaper model saves tokens or
+spends them twice.
 
 ## Updates
 

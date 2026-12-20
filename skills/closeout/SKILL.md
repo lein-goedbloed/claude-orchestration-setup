@@ -12,6 +12,8 @@ Append to `docs/workflow/closeouts.md`:
 - Open: <items, owner steps>
 - Next: <the proposed next task>
 - Measured: <the numbers this task moved, if any>
+- Kind of task: <a short label, the same words each time, for example "migration", "UI screen", "edge function">
+- Models: <the model per role>; review rounds: <n>; escalated: <no, or what, from which model to which, and why>
 
 Then save anything future sessions must know (a decision and its reason) to memory, one fact per file. The
 orchestrator archives the session right after: an idle session still holds memory.
