@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.3.1 (2026-12-20)
+
+- `model-routing.md`: what the sources say about orchestration. Fable 5.2 is measurably stronger with large agent
+  teams (one 1,000-agent run: done in 30 hours, against 26% for Opus 5.5); no benchmark covers a small team, where Opus
+  5.5 high stays the default.
+
 ## v1.3.0 (2026-12-20)
 
 1. Effort per role, set explicitly: builder Sonnet medium (high when risky), searcher Haiku medium, reviewer Opus

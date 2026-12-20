@@ -15,6 +15,11 @@ from the benchmarks below. Your own data overrides them.
 | Reviewer | Opus 5.5 | high | `agents/reviewer.md` |
 | Reviewer, money, security, data isolation | Opus 5.5 | xhigh | the brief says so; start the reviewer with the Agent tool's `effort: xhigh` |
 
+The orchestrator: no benchmark measures a small team (one orchestrator, a few lead chats and builders). For large
+agent teams, Fable 5.2 is measurably stronger (see the benchmarks below), so Fable 5.2 high is the orchestrator for
+work that runs dozens of agents over days. For a small team, Opus 5.5 high is the default; the closeouts show when it
+is not enough.
+
 Never `max` for builders: Anthropic reports that Sonnet 5.5 scores lower at max than at xhigh. The environment variable
 `CLAUDE_CODE_EFFORT_LEVEL` overrides the agent files: leave it unset.
 
@@ -39,6 +44,9 @@ A task still open after the review loop's three rounds goes to the owner, not fu
 | Sonnet 5.5 scores lower at max effort than at xhigh | [Sonnet 5.5](https://www.anthropic.com/news/claude-sonnet-5-5) |
 | Opus 5.5 at its default (medium) scores 54.6% on FrontierCode 1.1 for about a fifth of the cost per task of the strongest rival at max; on CursorBench 4.0 medium scores 52.5% against 57.8% in the launch table, so effort matters more on some kinds of task | [Opus 5.5](https://www.anthropic.com/news/claude-opus-5-5) |
 | Fable 5.2 leads on the hardest long tasks: FrontierSWE v2 69.9% vs Opus 5.5 62.3%, Terminal-Bench-Science 74.6% vs 58.7%; at medium it matches Opus 5.5's top WANDR score for about 40% of the cost per task | [Fable 5.2](https://www.anthropic.com/claude-fable-and-mythos-5-2) |
+| Orchestrating large teams: in one run per model with about 1,000 agents, Fable 5.2 fully formalized a theorem in 30 hours; Opus 5.5 with the same setup completed 26% in 18 hours. A single run, not a benchmark | [Fable 5.2](https://www.anthropic.com/claude-fable-and-mythos-5-2) |
+| Agentic search (WANDR, Perplexity's benchmark of agents on large data-collection tasks): Fable 5.2 82.1%, Opus 5.5 72.3% | [Fable 5.2](https://www.anthropic.com/claude-fable-and-mythos-5-2) |
+| No published benchmark compares Opus 5.5 and Fable 5.2 as the orchestrator of a small team | checked on the four launch pages and the effort docs, 2026-12-20 |
 | Haiku 5.5 is weak at agent work (Terminal-Bench 4.0 39.2%), and "more likely to skip a search, stop early, or skip a check at `low`" | [Haiku 5.5](https://www.anthropic.com/news/claude-haiku-5-5), [Effort](https://platform.claude.com/docs/en/build-with-claude/effort) |
 | Default effort in the API: Fable 5.2 high, Opus 5.5 medium, Sonnet 5.5 high, Haiku 5.5 medium. In Claude Code, Sonnet 5.5 defaults to medium | [Models](https://platform.claude.com/docs/en/models/overview), [Sonnet 5.5](https://www.anthropic.com/news/claude-sonnet-5-5) |
 | Prices per 1M tokens, input / output: Fable 5.2 $8 / $40, Opus 5.5 $4 / $20, Sonnet 5.5 $2 / $10, Haiku 5.5 $0.10 / $0.50 (prompts up to 100K tokens; over that $0.50 / $2.50) | [Pricing](https://platform.claude.com/docs/en/about-claude/pricing) |
