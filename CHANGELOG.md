@@ -8,7 +8,13 @@
 2. Escalation ladder: Sonnet medium, Sonnet high, Opus high, Fable high (hardest long-horizon work only).
 3. `model-routing.md` holds the benchmark facts behind the defaults, each with its Anthropic source, checked
    2026-12-20.
-4. Closeouts record effort per role and the session's tokens, so the weekly review can tell levels apart.
+4. Closeouts record effort per role, the session id and "caused by" (the task whose change caused the bug this task
+   fixes). Kinds of task come from a fixed list in `model-routing.md`.
+5. `weekly-usage.mjs --session <ids>` gives each closed task's tokens, subagents included.
+6. Learned routing counts a level as failed when its work escalated or a later fix names it as the cause of a bug.
+7. README: the learning loop, as one picture.
+8. The loop is wired, not only described: AGENTS.md tells the orchestrator to read `model-routing.md` before each
+   brief, to require a closeout from every lead chat and to run the weekly review after each reset. SETUP checks it.
 
 ## v1.2.0 (2026-12-20)
 

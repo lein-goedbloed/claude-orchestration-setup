@@ -1,6 +1,8 @@
 // weekly-usage.mjs: tokens per week and per model from your Claude Code transcripts. Read-only.
 // Usage: node scripts/weekly-usage.mjs [project-filter] [week-start-day 0-6, default 1 = Monday]  (env: REF=main, CLOUD_COMMITTER)
 // Run it inside your git repo to also get commits per week and re-reads per commit.
+// Per task: add `--session <id>[,<id>...]` (the session ids from your closeouts) for each session's tokens, its
+// subagents included.
 import { createReadStream, readdirSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { homedir } from 'node:os';
@@ -8,8 +10,13 @@ import { createInterface } from 'node:readline';
 import { execSync } from 'node:child_process';
 
 const root = join(homedir(), '.claude', 'projects');
-const filter = (process.argv[2] ?? '').toLowerCase();
-const weekStart = Number(process.argv[3] ?? 1);
+const args = process.argv.slice(2);
+const si = args.indexOf('--session');
+const wanted = si >= 0 ? new Set((args[si + 1] ?? '').split(',').filter(Boolean)) : null;
+if (si >= 0) args.splice(si, 2);
+const filter = (args[0] ?? '').toLowerCase();
+const weekStartArg = Number(args[1] ?? 1);
+const weekStart = Number.isInteger(weekStartArg) && weekStartArg >= 0 && weekStartArg <= 6 ? weekStartArg : 1;
 
 function weekOf(iso) {
   const d = new Date(iso);
@@ -33,9 +40,12 @@ for (const name of readdirSync(root)) {
 }
 
 const weeks = {}; // week -> { calls, output, cacheWrite, cacheRead, byModel: {model: output}, subagentOutput }
+const sessions = {}; // session id -> { calls, output, cacheWrite, cacheRead, byModel }
 const seen = new Set(); // one model call = one message id + request id, across all files (resumed sessions copy lines)
 for (const [file, project] of files) {
-  const subagent = relative(project, file).split(sep).length > 1; // subagent transcripts live in a session subfolder
+  const parts = relative(project, file).split(sep);
+  const subagent = parts.length > 1; // subagent transcripts live in a session subfolder
+  const session = parts[0].replace(/\.jsonl$/, '');
   const rl = createInterface({ input: createReadStream(file, { encoding: 'utf8' }), crlfDelay: Infinity });
   for await (const line of rl) {
     if (!line.includes('"usage"')) continue;
@@ -57,6 +67,14 @@ for (const [file, project] of files) {
     w.cacheRead += u.cache_read_input_tokens ?? 0;
     w.byModel[model] = (w.byModel[model] ?? 0) + (u.output_tokens ?? 0);
     if (subagent) w.subagentOutput += u.output_tokens ?? 0;
+    if (wanted?.has(session)) {
+      const t = (sessions[session] ??= { calls: 0, output: 0, cacheWrite: 0, cacheRead: 0, byModel: {} });
+      t.calls += 1;
+      t.output += u.output_tokens ?? 0;
+      t.cacheWrite += u.cache_creation_input_tokens ?? 0;
+      t.cacheRead += u.cache_read_input_tokens ?? 0;
+      t.byModel[model] = (t.byModel[model] ?? 0) + (u.output_tokens ?? 0);
+    }
   }
 }
 
@@ -87,6 +105,17 @@ for (const wk of Object.keys(weeks).sort()) {
   console.log(`| ${wk} | ${w.calls} | ${M(w.output)} | ${M(w.cacheWrite)} | ${(w.cacheRead / 1e9).toFixed(2)}B | ` +
     `${Math.round(w.cacheRead / (w.output || 1))} | ${c || '-'} | ${cloudCommits[wk] || '-'} | ${c ? M(w.cacheRead / c) : '-'} | ` +
     `${Math.round((100 * w.subagentOutput) / (w.output || 1))}% | ${models} |`);
+}
+if (wanted) {
+  console.log('\n| Session | Calls | Written (output) | Cache writes | Cache re-reads | Written per model |');
+  console.log('|---|---|---|---|---|---|');
+  for (const id of wanted) {
+    const t = sessions[id];
+    if (!t) { console.log(`| ${id} | not found | | | | |`); continue; }
+    const models = Object.entries(t.byModel).sort((a, b) => b[1] - a[1])
+      .map(([k, v]) => `${k} ${Math.round((100 * v) / (t.output || 1))}%`).join(', ');
+    console.log(`| ${id} | ${t.calls} | ${M(t.output)} | ${M(t.cacheWrite)} | ${M(t.cacheRead)} | ${models} |`);
+  }
 }
 console.error(`${files.length} transcript files, ${seen.size} model calls`);
 if (Object.keys(cloudCommits).length) console.error(`Cloud commits (committer ${cloudCommitter}) have no transcript here: their tokens are not in this table, and they are left out of re-reads per local commit.`);

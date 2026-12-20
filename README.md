@@ -105,16 +105,33 @@ setup does not trust the cheap model; it checks it, and it keeps the data:
   our reviews ran 7 to 11 rounds.
 - **A fix that fails review twice goes one step up a ladder:** Sonnet medium, Sonnet high, Opus high, and Fable high
   only for the hardest long-horizon work. The closeout records every step.
-- **The setup learns from that.** Every closeout records the kind of task, the models, the review rounds and any
-  escalation. The weekly review turns that into a starting level per kind of task
-  ([`model-routing.md`](template/docs/workflow/model-routing.md)): a kind that keeps escalating starts on Opus, and one
-  that has not escalated for three weeks starts one step lower again.
-- **The defaults come from Anthropic's benchmarks,** with sources, in the same file: Sonnet 5.5 is close to Opus 5.5
-  at coding for half the price, scores lower at max effort than at xhigh, and Fable 5.2 leads only on the hardest
-  long tasks.
+- **The defaults come from Anthropic's benchmarks,** with sources, in
+  [`model-routing.md`](template/docs/workflow/model-routing.md): Sonnet 5.5 is close to Opus 5.5 at coding for half
+  the price, scores lower at max effort than at xhigh, and Fable 5.2 leads only on the hardest long tasks.
+- **Your own data moves them from there.** That is the loop below.
 
-Keep your own data. Without closeouts and `weekly-usage.mjs`, you cannot tell whether a cheaper model saves tokens or
-spends them twice.
+### The loop: how the orchestrator learns which level each task needs
+
+```
+brief       the orchestrator reads model-routing.md and names model + effort per role
+  ↓
+task        builders build, a fresh reviewer checks; a fix that fails twice goes one step up
+  ↓
+closeout    kind of task · model + effort · review rounds · escalations · session id · "caused by"
+  ↓
+weekly      weekly-usage.mjs --session gives each task's tokens; later bug fixes count against
+review      the level that built the bug
+  ↓
+routing     each kind of task starts on the cheapest level that has held up in your data
+  ↺ next brief
+```
+
+A level fails for a kind of task when its work had to escalate, or when a later fix names it as the cause of a bug. A
+kind with two failures in four weeks starts one step up; one with no failure for three weeks starts one step lower,
+never below the default. Benchmarks are averages over other people's work; after a few weeks the table reflects yours.
+
+The loop only learns what you write down. Skip the closeouts and the weekly review, and you are back to guessing
+whether a cheaper model saves tokens or spends them twice.
 
 ## Updates
 

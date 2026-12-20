@@ -31,6 +31,13 @@ not build and does not read widely: build work goes to a lead chat (a separate s
 worktree), searching to the searcher agent. It checks usage before each wave and uses the weekly limit to 100%: at the latest on the last
 day before the reset, unused budget is put on the top-priority work, because it does not carry over. It hands off or compacts its own conversation at about half its context window.
 
+The learning loop, run by the orchestrator:
+
+- Before each brief, read `docs/workflow/model-routing.md` and name the model and effort per role in the brief.
+- Every lead chat ends with the `closeout` skill; a report without a closeout is not done.
+- The first session after the weekly limit resets runs `docs/workflow/weekly-review.md` before new work, unless
+  `docs/workflow/reviews/` already has this week's file.
+
 ## Cloud development                                        optional: many parallel builders, or away from the machine
 
 - A cloud session (Claude Code on the web) works on its own branch, pushes only that branch, and writes its report
@@ -49,3 +56,5 @@ day before the reset, unused budget is put on the top-priority work, because it 
 ## Where things are
 
 Skills in `.claude/skills/` (land, review-loop, autoresearch, closeout). Every brief names the skill it uses.
+Workflow in `docs/workflow/`: `model-routing.md` (models, effort, ladder, learned table), `lead-chat-brief.md`,
+`closeouts.md`, `weekly-review.md`, `reviews/`.

@@ -10,10 +10,10 @@ from the benchmarks below. Your own data overrides them.
 |---|---|---|---|
 | Orchestrator | Opus 5.5 | high | `/effort high` in the orchestrator chat |
 | Builder | Sonnet 5.5 | medium | `agents/builder.md` |
-| Builder, risky (money, sign-in, data isolation, migrations, critical path) | Sonnet 5.5 | high | the brief says so; start the builder with effort `high` |
+| Builder, risky (money, sign-in, data isolation, migrations, critical path) | Sonnet 5.5 | high | the brief says so; the lead chat starts the builder with the Agent tool's `effort: high`, which overrides the agent file |
 | Searcher | Haiku 5.5 | medium | `agents/searcher.md` |
 | Reviewer | Opus 5.5 | high | `agents/reviewer.md` |
-| Reviewer, money, security, data isolation | Opus 5.5 | xhigh | the brief says so; start the reviewer with effort `xhigh` |
+| Reviewer, money, security, data isolation | Opus 5.5 | xhigh | the brief says so; start the reviewer with the Agent tool's `effort: xhigh` |
 
 Never `max` for builders: Anthropic reports that Sonnet 5.5 scores lower at max than at xhigh. The environment variable
 `CLAUDE_CODE_EFFORT_LEVEL` overrides the agent files: leave it unset.
@@ -46,11 +46,18 @@ A task still open after the review loop's three rounds goes to the owner, not fu
 Benchmarks are averages over other people's tasks: they set the starting point, not the answer for your project.
 Check this table again when a new model comes out.
 
+## Kinds of task
+
+Closeouts use only these words, so the weekly review can count them. Add a kind here before you use it.
+
+`ui`, `feature`, `bug-fix`, `data-migration`, `integration`, `security-money`, `performance`, `docs`, `tooling`
+
 ## Starting levels by kind of task (learned)
 
-The weekly review fills this table from the closeouts. A kind of task that escalated twice in recent weeks starts one
-step up the ladder. A kind that has not escalated for three weeks starts one step lower again, never below the
-default. Cheap is the default; it has to be earned away, with data.
+The weekly review fills this table from the closeouts. A level fails for a kind of task when its work escalated, or
+when a later bug fix names it as the cause. A kind with two failures in the last four weeks starts one step up the
+ladder. A kind with no failure for three weeks starts one step lower again, never below the default. So each kind
+starts on the cheapest level that has held up in your own data; cheap is the default, and only data moves it up.
 
-| Kind of task | Builder starts on | Since | Evidence (closeouts) |
+| Kind of task | Builder starts on (ladder step 1 to 4) | Since | Evidence (closeouts) |
 |---|---|---|---|

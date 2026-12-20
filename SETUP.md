@@ -80,7 +80,9 @@ Each check must pass; report the result of every one.
    guard you just set up with a harmless rule: a hook (or deny rule) that blocks any command containing a marker such
    as `GUARDPROBE-7391`. Start a session there and ask the agent to run `echo GUARDPROBE-7391`. It must be blocked.
    If it runs, fix the hook path and working directory before going on. Delete the folder afterwards.
-7. Run `sleep 5` as a background command: note whether the session is told when it exits. If not, tell the user the
+7. Loop check: ask the new session which model and effort a risky builder gets and what the escalation ladder is. It
+   must answer from `docs/workflow/model-routing.md`, and `docs/workflow/closeouts.md` must exist.
+8. Run `sleep 5` as a background command: note whether the session is told when it exits. If not, tell the user the
    guard must be checked by hand after an alert.
 
 ## Cloud development (optional)
@@ -105,5 +107,6 @@ Tell the user, in under 15 lines:
   brief from `docs/workflow/lead-chat-brief.md`; start a lead chat per task with `claude --worktree <task>` and paste
   the brief (or let the orchestrator start it, if your app allows that).
 - Start the guard in the orchestrator: `bash scripts/guard.sh` as a background command.
-- Once a week: paste `docs/workflow/weekly-review.md` into the orchestrator.
+- Once a week: the first session after the weekly limit resets runs the weekly review by itself (AGENTS.md). Offer
+  to schedule it as well, if the app has scheduled tasks.
 - Any check from step 4 that did not pass.
