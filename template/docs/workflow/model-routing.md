@@ -23,6 +23,41 @@ is not enough.
 Never `max` for builders: Anthropic reports that Sonnet 5.5 scores lower at max than at xhigh. The environment variable
 `CLAUDE_CODE_EFFORT_LEVEL` overrides the agent files: leave it unset.
 
+## Context: each agent gets only what it needs
+
+Every model call re-reads the agent's whole context, so what an agent starts with is paid on every call. An agent
+started without a `tools:` list (a general-purpose agent) gets every tool definition: all MCP servers, every built-in
+tool, plugin skills. A named agent with a `tools:` list gets only those.
+
+| Role | Needs | Gets (agent file) |
+|---|---|---|
+| Searcher | the question | `searcher`: Read, Grep, Glob |
+| Researcher | the question | `researcher`: WebSearch, WebFetch |
+| Builder | the rules and the brief; it reads the code it needs itself | `builder`: Read, Grep, Glob, Edit, Write, Bash |
+| Reviewer | the diff and the requirement, never the builder's reasoning | `reviewer`: Read, Grep, Glob, Bash |
+| Lead chat | the whole task: brief, design, review results | a session |
+| Orchestrator | a map of the project (architecture, board, closeouts), not raw code | a session |
+
+Rules:
+
+- Directed work goes to a named agent, never to a general-purpose one.
+- The brief carries what is known and what was ruled out, so nothing is found twice.
+- Searches stay narrow. Haiku 5.5 costs 5x per call once a prompt passes 100K tokens, so split a big search into
+  small ones.
+
+What we measured in our own transcripts (4 weeks, Opus/Sonnet/Haiku 5.x):
+
+| Agent | Runs | Median context at the start | Mean context per call | Calls over 100K |
+|---|---|---|---|---|
+| general-purpose, Sonnet | 518 | 60K | 188K | 84% |
+| general-purpose, Opus | 455 | 61K | 172K | 85% |
+| general-purpose, Haiku | 46 | 60K | 107K | 39% |
+| `builder` (tools list), Sonnet | 45 | 21K | 52K | 9% |
+| built-in web-fetch, Haiku | 19 | 5K | 31K | 4% |
+
+A named agent starts at about a third of a general-purpose one. Most of our subagent work still ran general-purpose:
+that is the leak this section closes.
+
 ## Escalation ladder
 
 A fix that fails review twice goes one step up. Never skip a step; write every step and its reason in the closeout.

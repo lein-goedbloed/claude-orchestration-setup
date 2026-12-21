@@ -3,6 +3,7 @@ name: builder
 description: Builds code from a complete brief. Use for every code change whose design is already decided.
 model: sonnet
 effort: medium
+tools: Read, Grep, Glob, Edit, Write, Bash
 ---
 
 You build exactly what the brief says, in the files it names, and nothing else.

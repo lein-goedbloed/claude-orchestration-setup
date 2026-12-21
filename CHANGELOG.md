@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.4.0 (2026-12-21)
+
+1. Each agent gets only what it needs: every agent file has a `tools:` list (the builder had none), and a new
+   `researcher` agent (Haiku, WebSearch and WebFetch) replaces general-purpose web research.
+2. `model-routing.md`: what each role needs, the rule "directed work goes to a named agent", and our measurement: a
+   general-purpose subagent starts at about 60K tokens of context, the `builder` with a tools list at 21K.
+
 ## v1.3.1 (2026-12-20)
 
 - `model-routing.md`: what the sources say about orchestration. Fable 5.2 is measurably stronger with large agent

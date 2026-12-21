@@ -85,7 +85,7 @@ you
 
 | Part | What it does |
 |---|---|
-| `agents/` | Builder (Sonnet, medium), searcher (Haiku, medium), reviewer (Opus, high) |
+| `agents/` | Builder (Sonnet, medium), searcher and researcher (Haiku, medium), reviewer (Opus, high), each with only the tools it needs |
 | `skills/` | Review loop with a stop rule, landing, measure-and-keep optimisation, closeout, setup |
 | `template/AGENTS.md` | One short rule set that every session actually loads (via `CLAUDE.md`) |
 | `template/scripts/heavy-run.sh` | Job queue: heavy jobs wait for a slot and enough free memory |
