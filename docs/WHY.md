@@ -83,7 +83,7 @@ rounds, before release.
 | Guard | Alarm under 0.3 GB free twice in a row |
 | Review loop | Stop at no high and at most one medium; three rounds at most |
 | Orchestrator | Opus, high effort |
-| Effort | Builder Sonnet medium (high when risky), searcher Haiku medium, reviewer Opus high (xhigh for money and security) |
+| Effort | Builder Sonnet medium (Opus medium when risky), searcher Haiku medium, reviewer Opus high (xhigh for money and security) |
 | Escalation | A fix that fails review twice goes one step up the ladder; the weekly review sets the starting level per kind of task |
 | Orchestrator hand-off | About half its context window |
 | Usage | The weekly limit is used to 100%, at the latest on the last day before the reset |

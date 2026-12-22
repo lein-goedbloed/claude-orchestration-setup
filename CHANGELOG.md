@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.6.0 (2026-12-22)
+
+1. Defaults for Opus 5.6 and Sonnet 5.6, with the score and cost per run at every effort level:
+   - risky builds go to Opus at medium instead of Sonnet at high;
+   - the ladder is shorter: Sonnet medium, Opus medium, Opus xhigh, then the owner;
+   - Fable 5.2 left the defaults: Opus 5.6 scores higher in every row of the launch table that shows both.
+2. Correction: we wrote that Sonnet 5.5 was close to Opus 5.5 at coding. That compared high effort levels on older
+   benchmarks. On FrontierCode 2.0 at medium, the level our builders used, it was 15% against 31%.
+3. Fixed: right after a compaction the context guard still read the old, full context and blocked delegation.
+
 ## v1.5.0 (2026-12-22)
 
 1. The context rules are enforced, not only written:

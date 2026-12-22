@@ -24,9 +24,12 @@ try {
   closeSync(fd);
   const lines = buf.toString('utf8').trimEnd().split('\n');
   for (let k = lines.length - 1; k >= 0; k--) {
-    if (!lines[k].includes('"usage"')) continue;
+    const line = lines[k];
+    if (!line.includes('"usage"') && !line.includes('"compact_boundary"')) continue;
     let o;
-    try { o = JSON.parse(lines[k]); } catch { continue; }
+    try { o = JSON.parse(line); } catch { continue; }
+    // Just compacted: every older number describes the context that is gone.
+    if (o.type === 'system' && o.subtype === 'compact_boundary') process.exit(0);
     const u = o.message?.usage;
     if (!u) continue;
     context = (u.input_tokens ?? 0) + (u.cache_read_input_tokens ?? 0) + (u.cache_creation_input_tokens ?? 0);

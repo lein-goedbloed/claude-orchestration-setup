@@ -77,7 +77,7 @@ Why each part exists, the weekly reviews that shaped it, and the mistakes we mad
 you
  └── orchestrator        one chat, Opus, high effort. Plans, briefs, lands, reports. Never builds.
       ├── lead chat A    one separate session per task, in its own git worktree
-      │    ├── builder   Sonnet, medium effort (high when risky), in parallel, split by file set
+      │    ├── builder   Sonnet, medium effort (Opus medium when risky), in parallel, split by file set
       │    ├── searcher  Haiku, medium effort, reads code and docs, returns conclusions
       │    └── reviewer  Opus, high effort (xhigh for money and security), fresh context
       └── lead chat B    at most two at once
@@ -104,11 +104,12 @@ setup does not trust the cheap model; it checks it, and it keeps the data:
   checks every change before it lands. Only the writing runs on Sonnet.
 - **The review loop has a stop rule.** No high finding and at most one medium, three rounds at most. Before that rule,
   our reviews ran 7 to 11 rounds.
-- **A fix that fails review twice goes one step up a ladder:** Sonnet medium, Sonnet high, Opus high, and Fable high
-  only for the hardest long-horizon work. The closeout records every step.
+- **A fix that fails review twice goes one step up a ladder:** Sonnet medium, Opus medium, Opus xhigh, then the owner.
+  The closeout records every step.
 - **The defaults come from Anthropic's benchmarks,** with sources, in
-  [`model-routing.md`](template/docs/workflow/model-routing.md): Sonnet 5.5 is close to Opus 5.5 at coding for half
-  the price, scores lower at max effort than at xhigh, and Fable 5.2 leads only on the hardest long tasks.
+  [`model-routing.md`](template/docs/workflow/model-routing.md). On FrontierCode 2.0, Sonnet 5.6 at medium scores 47%
+  for $0.59 per run and Opus 5.6 at medium 56% for $1.35. So Sonnet builds the normal work and Opus the risky work;
+  Sonnet at xhigh costs more than Opus at medium and scores lower.
 - **Your own data moves them from there.** That is the loop below.
 
 ### The loop: how the orchestrator learns which level each task needs
