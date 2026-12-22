@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.7.0 (2026-12-22)
+
+1. Lean start: `scripts/session-start-check.mjs` shows what a new session loads before any work and which of those tools
+   you did not use in 14 days. `docs/workflow/lean-start.md` explains how to switch them off. Our desktop sessions went
+   from 73,016 to 56,687 tokens at the start.
+2. The same script compares each new session with an accepted baseline, for a fresh Haiku check every two weeks.
+
 ## v1.6.1 (2026-12-22)
 
 1. The context guard suggests, it no longer blocks. At 50% it stopped a session of ours that had only prepared its

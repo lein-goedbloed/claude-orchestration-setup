@@ -92,6 +92,7 @@ you
 | `template/scripts/guard.sh` | Watches the machine with plain code, wakes the model only on a real alarm |
 | `template/scripts/land-check.sh` | One check per landing, only the affected tests unless a risky path changed |
 | `template/scripts/hooks/` | Agent allowlist (named agents only) and context guard (a suggestion from 75% of the window, never a block) |
+| `template/scripts/session-start-check.mjs` | What a new session loads before any work, what of that you never use, and a warning when it grows |
 | `template/scripts/weekly-usage.mjs` | Tokens per week and model, re-reads per local and cloud commit, from your own transcripts |
 | `template/docs/workflow/` | Lead-chat brief, weekly review prompt, closeouts |
 

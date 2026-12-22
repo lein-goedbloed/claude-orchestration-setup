@@ -87,6 +87,8 @@ Each check must pass; report the result of every one.
    must answer from `docs/workflow/model-routing.md`, and `docs/workflow/closeouts.md` must exist.
 9. Run `sleep 5` as a background command: note whether the session is told when it exits. If not, tell the user the
    guard must be checked by hand after an alert.
+10. Lean start: follow `docs/workflow/lean-start.md`. Show the owner the unused list and switch off only what they choose.
+    Report the tokens at the start before and after, both measured in a new session.
 
 ## Cloud development (optional)
 
