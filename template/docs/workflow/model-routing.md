@@ -38,9 +38,13 @@ tool, plugin skills. A named agent with a `tools:` list gets only those.
 | Lead chat | the whole task: brief, design, review results | a session |
 | Orchestrator | a map of the project (architecture, board, closeouts), not raw code | a session |
 
-Rules:
+Rules, enforced by two hooks in `.claude/settings.json`:
 
-- Directed work goes to a named agent, never to a general-purpose one.
+- Directed work goes to a named agent, never to a general-purpose one. `scripts/hooks/agent-allowlist.mjs` refuses
+  any other agent type (the built-in web-fetch, claude-code-guide and plugin agents are allowed).
+- A session hands off at half its context window. `scripts/hooks/context-guard.mjs` warns from 40%, and from 50% it
+  asks for the hand-off note on every prompt and refuses new delegation. Set `CLAUDE_CONTEXT_WINDOW` if your window
+  is not 400K.
 - The brief carries what is known and what was ruled out, so nothing is found twice.
 - Searches stay narrow. Haiku 5.5 costs 5x per call once a prompt passes 100K tokens, so split a big search into
   small ones.

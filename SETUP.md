@@ -80,9 +80,12 @@ Each check must pass; report the result of every one.
    guard you just set up with a harmless rule: a hook (or deny rule) that blocks any command containing a marker such
    as `GUARDPROBE-7391`. Start a session there and ask the agent to run `echo GUARDPROBE-7391`. It must be blocked.
    If it runs, fix the hook path and working directory before going on. Delete the folder afterwards.
-7. Loop check: ask the new session which model and effort a risky builder gets and what the escalation ladder is. It
+7. Hook check: start a general-purpose subagent; the agent allowlist must refuse it and name the allowed agents. Then
+   pipe `{"hook_event_name":"UserPromptSubmit","transcript_path":"<this session's .jsonl>"}` into
+   `node scripts/hooks/context-guard.mjs` with `CONTEXT_WARN=0`: it must print the context share.
+8. Loop check: ask the new session which model and effort a risky builder gets and what the escalation ladder is. It
    must answer from `docs/workflow/model-routing.md`, and `docs/workflow/closeouts.md` must exist.
-8. Run `sleep 5` as a background command: note whether the session is told when it exits. If not, tell the user the
+9. Run `sleep 5` as a background command: note whether the session is told when it exits. If not, tell the user the
    guard must be checked by hand after an alert.
 
 ## Cloud development (optional)

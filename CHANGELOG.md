@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.5.0 (2026-12-22)
+
+1. The context rules are enforced, not only written:
+   - `scripts/hooks/agent-allowlist.mjs` refuses general-purpose and other unnamed agents, which start at about 60K
+     tokens of context;
+   - `scripts/hooks/context-guard.mjs` warns at 40% of the window, and from 50% asks for the hand-off note on every
+     prompt and refuses new delegation.
+2. The guard reads only the tail of the transcript: a long session's transcript reached 454 MB in our own use.
+3. SETUP checks both hooks.
+
 ## v1.4.0 (2026-12-21)
 
 1. Each agent gets only what it needs: every agent file has a `tools:` list (the builder had none), and a new

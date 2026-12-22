@@ -91,6 +91,7 @@ you
 | `template/scripts/heavy-run.sh` | Job queue: heavy jobs wait for a slot and enough free memory |
 | `template/scripts/guard.sh` | Watches the machine with plain code, wakes the model only on a real alarm |
 | `template/scripts/land-check.sh` | One check per landing, only the affected tests unless a risky path changed |
+| `template/scripts/hooks/` | Agent allowlist (named agents only) and context guard (hand off at half the window) |
 | `template/scripts/weekly-usage.mjs` | Tokens per week and model, re-reads per local and cloud commit, from your own transcripts |
 | `template/docs/workflow/` | Lead-chat brief, weekly review prompt, closeouts |
 
