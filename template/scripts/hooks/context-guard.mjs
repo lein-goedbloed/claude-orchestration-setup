@@ -1,6 +1,5 @@
-// Context guard: hand off at half the context window, the way the machine guard stops at low memory.
-// UserPromptSubmit: a warning from CONTEXT_WARN (default 40%), a hand-off instruction from CONTEXT_HANDOFF (50%).
-// PreToolUse on the Agent tool: past CONTEXT_HANDOFF, no new delegation until the session hands off (exit 2).
+// Context guard: one suggestion when a session's context gets full. It never blocks: work that has started is finished.
+// UserPromptSubmit, from CONTEXT_WARN (default 75%) of the window.
 // Window size: CLAUDE_CONTEXT_WINDOW (default 400000). Fails open on bad input.
 import { openSync, readSync, fstatSync, closeSync } from 'node:fs';
 
@@ -10,8 +9,7 @@ let input;
 try { input = JSON.parse(raw); } catch { process.exit(0); }
 
 const windowSize = Number(process.env.CLAUDE_CONTEXT_WINDOW || 400000);
-const warnAt = Number(process.env.CONTEXT_WARN || 40);
-const handoffAt = Number(process.env.CONTEXT_HANDOFF || 50);
+const warnAt = Number(process.env.CONTEXT_WARN || 75);
 
 let context = 0;
 try {
@@ -38,15 +36,8 @@ try {
 } catch { process.exit(0); }
 
 const pct = Math.round((100 * context) / windowSize);
-const handoff = `write the hand-off note (state, decisions, open items, next step) to docs/workflow/handover-<date>.md, ` +
-  `then tell the user to continue in a new session. Only finish the step already in progress.`;
-
-if (input.hook_event_name === 'PreToolUse') {
-  if (pct < handoffAt) process.exit(0);
-  process.stderr.write(`Context guard: this session is at ${pct}% of its window, past the ${handoffAt}% hand-off line. ` +
-    `No new delegation: ${handoff}`);
-  process.exit(2);
+if (input.hook_event_name === 'UserPromptSubmit' && pct >= warnAt) {
+  console.log(`Context note: this session is at ${pct}% of its context window (${Math.round(context / 1000)}K tokens). ` +
+    'A suggestion, not a stop: finish the task this session is working on, delegation included. ' +
+    'For a new, unrelated task, suggest a new session and offer a hand-off note.');
 }
-if (pct >= handoffAt) console.log(`CONTEXT GUARD: this session is at ${pct}% of its context window (${Math.round(context / 1000)}K tokens), past the ${handoffAt}% hand-off line. Before any new work, ${handoff}`);
-else if (pct >= warnAt) console.log(`Context guard: this session is at ${pct}% of its context window. Plan the hand-off before ${handoffAt}%.`);
-process.exit(0);

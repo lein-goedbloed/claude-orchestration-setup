@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.6.1 (2026-12-22)
+
+1. The context guard suggests, it no longer blocks. At 50% it stopped a session of ours that had only prepared its
+   work, so the work was not done. Now: one suggestion from 75%, and a session finishes the task it started.
+2. New rule in `model-routing.md`: a session that directs others leaves raw reading to the searcher. That reading, not
+   the task, had filled the session.
+
 ## v1.6.0 (2026-12-22)
 
 1. Defaults for Opus 5.6 and Sonnet 5.6, with the score and cost per run at every effort level:

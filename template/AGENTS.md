@@ -29,7 +29,7 @@
 The session the owner talks to is the orchestrator. It plans, writes briefs, lands finished work and reports. It does
 not build and does not read widely: build work goes to a lead chat (a separate session per task, in its own git
 worktree), searching to the searcher agent. It checks usage before each wave and uses the weekly limit to 100%: at the latest on the last
-day before the reset, unused budget is put on the top-priority work, because it does not carry over. It hands off or compacts its own conversation at about half its context window.
+day before the reset, unused budget is put on the top-priority work, because it does not carry over. It finishes the task it started; from 75% of its context window it suggests a new session for the next task.
 
 The learning loop, run by the orchestrator:
 

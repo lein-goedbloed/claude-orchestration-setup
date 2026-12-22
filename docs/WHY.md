@@ -6,8 +6,8 @@ Every turn, a model re-reads its whole context. Over six weeks of our own transc
 tokens of cached context for every token they wrote, with a 97 to 99% cache hit rate. The cache works; the cost is
 how big the context is on every turn. So the setup does three things:
 
-1. **Keeps contexts small.** Builders get a short, complete brief instead of a long conversation. The orchestrator
-   hands off at half its context. Searches come back as conclusions, not file dumps.
+1. **Keeps contexts small.** Builders get a short, complete brief instead of a long conversation. A session
+   finishes its task; the next unrelated task gets a new session. Searches come back as conclusions, not file dumps.
 2. **Puts the writing on cheaper models.** Sonnet builds, Haiku searches. Opus plans and reviews, where judgement pays.
 3. **Stops waking models for nothing.** Code watches the machine and the jobs; a model is only called when a
    judgement is needed.
@@ -85,7 +85,7 @@ rounds, before release.
 | Orchestrator | Opus, high effort |
 | Effort | Builder Sonnet medium (Opus medium when risky), searcher Haiku medium, reviewer Opus high (xhigh for money and security) |
 | Escalation | A fix that fails review twice goes one step up the ladder; the weekly review sets the starting level per kind of task |
-| Orchestrator hand-off | About half its context window |
+| Orchestrator hand-off | Between tasks, suggested from 75% of the context window |
 | Usage | The weekly limit is used to 100%, at the latest on the last day before the reset |
 | Six weeks | Re-reads per local commit 45.0M to 15.4M (-66%, to the last fully local week); per written token 308 to 276; test files 897 to 2,128 |
 
