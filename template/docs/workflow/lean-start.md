@@ -14,7 +14,18 @@ Measured on 2026-12-22, the same scheduled task in new Claude desktop sessions o
 That is 22% less at the start. In a long session the share is smaller, because the conversation itself grows. Other
 setups will differ: measure yours.
 
-## How
+Our working sessions on Opus started at 85K to 89K (the last four before the change) and at 66K to 68K (the first four
+after it).
+
+## Agents: the larger leak
+
+A subagent without a `tools:` list inherits nearly all tools of the session. Ours started at 59K tokens, against 21K for
+our builder with a short list, and most of our agents were of the first kind. In the week of 8 December the part above 21K
+cost $83 of the $571 those agents used, at API list prices. Give every agent a `tools:` list, let
+`scripts/hooks/agent-allowlist.mjs` refuse the rest, and check a week with
+`node scripts/start-cost.mjs <from> <to>`.
+
+## How to trim a full session
 
 1. In a new session, run `node scripts/session-start-check.mjs --unused`. It lists the loaded tools with no use in
    the last 14 days, largest first, and the skills without a recorded use.

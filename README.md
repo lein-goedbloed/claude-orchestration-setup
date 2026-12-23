@@ -42,6 +42,43 @@ node weekly-usage.mjs <part-of-your-project-folder-name> 2
 The `2` starts weeks on Tuesday, when the plan's weekly limit resets. Run it inside your git repo to get the commit
 columns (local versus cloud commits). Read-only: it never prints message text.
 
+## What a heavy start cost us
+
+Without a `tools:` list, a subagent inherits nearly all tools of your session, connected MCP servers included. It re-reads
+their definitions on every call, whether it uses them or not. Our general-purpose agents started at 59K tokens before any
+work. Our builder, with a short `tools:` list, starts at 21K. "Extra" below is everything above that 21K.
+
+| Week (UTC) | General-purpose agents started | Extra tokens read | Cost of that extra | All those agents cost |
+|---|---|---|---|---|
+| 8 to 14 December | 159 of 164 agents | 442M | $83 | $571 |
+| 15 to 21 December | 41 of 93 agents | 59M | $15 | $87 |
+| 22 December to 23 December, 13:00 | 0 of 77 agents | 0 | $0 | $0 |
+
+That is $98 in two weeks, 15% of what those agents cost, only for starting larger than our builder. These are API list
+prices: on a subscription you do not get this bill, you reach your limit sooner. Do not read the drop in total cost as the
+saving: the weeks held different work, and the last two rows include test runs. The table covers local transcripts only.
+
+What changed: every agent has a name and a `tools:` list ([`agents/`](agents/)), a hook refuses general-purpose agents, and
+full sessions load fewer unused tools and skills ([lean-start.md](template/docs/workflow/lean-start.md)). Our working
+sessions on Opus started at 85K to 89K (the last four before the change) and now at 66K to 68K (the first four after it).
+
+Does an agent stay smaller until the end?
+
+- **Sonnet builders: yes, so far.** In runs of 10 to 24 calls the context ended at a median of 79K instead of 114K. Both
+  kinds grew by about 55K, so the difference is the start. This rests on 9 new runs against 70 old ones, on different
+  tasks; 28 builder runs from our own model test are left out (with them the median is 72K).
+- **Haiku: too few new runs to say.**
+- **Opus: no.** Builders ended about the same as before and reviewers higher, because they read more.
+
+We have not yet proven a lower cost per finished task. We are measuring that now.
+
+Measure your own week, read-only:
+
+```
+curl -O https://raw.githubusercontent.com/lein-goedbloed/claude-orchestration-setup/main/template/scripts/start-cost.mjs
+node start-cost.mjs 2026-12-08 2026-12-15
+```
+
 ## Six weeks of our data
 
 We build a full commerce app with one person on a laptop with about 6 GB of usable memory.
@@ -93,6 +130,7 @@ you
 | `template/scripts/land-check.sh` | One check per landing, only the affected tests unless a risky path changed |
 | `template/scripts/hooks/` | Agent allowlist (named agents only) and context guard (a suggestion from 75% of the window, never a block) |
 | `template/scripts/session-start-check.mjs` | What a new session loads before any work, what of that you never use, and a warning when it grows |
+| `template/scripts/start-cost.mjs` | What starting with too much context cost you, per kind of agent and model |
 | `template/scripts/weekly-usage.mjs` | Tokens per week and model, re-reads per local and cloud commit, from your own transcripts |
 | `template/docs/workflow/` | Lead-chat brief, weekly review prompt, closeouts |
 

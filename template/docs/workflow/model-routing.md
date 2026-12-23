@@ -66,8 +66,9 @@ What we measured in our own transcripts (4 weeks, Opus/Sonnet/Haiku 5.x):
 | `builder` (tools list), Sonnet | 45 | 21K | 52K | 9% |
 | built-in web-fetch, Haiku | 19 | 5K | 31K | 4% |
 
-A named agent starts at about a third of a general-purpose one. Most of our subagent work still ran general-purpose:
-that is the leak this section closes.
+A named agent starts at about a third of a general-purpose one. In the week of 8 December, 159 of our 164 agents were
+general-purpose; since the allowlist hook, none. `node scripts/start-cost.mjs <from> <to>` shows what that extra start
+costs in your own transcripts.
 
 ## Escalation ladder
 

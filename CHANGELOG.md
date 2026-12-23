@@ -1,11 +1,16 @@
 # Changelog
 
-## v1.7.0 (2026-12-22)
+## v1.7.0 (2026-12-23)
 
 1. Lean start: `scripts/session-start-check.mjs` shows what a new session loads before any work and which of those tools
    you did not use in 14 days. `docs/workflow/lean-start.md` explains how to switch them off. Our desktop sessions went
    from 73,016 to 56,687 tokens at the start.
 2. The same script compares each new session with an accepted baseline, for a fresh Haiku check every two weeks.
+3. New `scripts/start-cost.mjs`: what starting with too much context cost you in any period, per kind of agent and model.
+   In our week of 8 December: 159 general-purpose agents, 442M extra tokens read, $83 of the $571 they cost (API list
+   prices). Since the change we start none.
+4. README: these numbers, and what they do not prove: a lower cost per finished task, or smaller endings for Haiku and
+   Opus agents.
 
 ## v1.6.1 (2026-12-22)
 
