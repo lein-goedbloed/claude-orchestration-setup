@@ -3,7 +3,7 @@
 **Never waste expensive Claude tokens again.**
 
 Most of a Claude Code bill is not the code it writes. It is the context it re-reads: for every token our models
-wrote, they re-read 256 to 376 tokens of context. This setup keeps contexts small and puts the writing on cheaper
+wrote, they used to re-read 256 to 376 tokens of context. In the week of 22 December it was 130. This setup keeps contexts small and puts the writing on cheaper
 models: one Opus orchestrator plans, parallel Sonnet builders build, fresh Opus reviewers check, and a weekly script
 shows where every token went.
 
@@ -79,7 +79,7 @@ curl -O https://raw.githubusercontent.com/lein-goedbloed/claude-orchestration-se
 node start-cost.mjs 2026-12-08 2026-12-15
 ```
 
-## Six weeks of our data
+## Eight weeks of our data
 
 We build a full commerce app with one person on a laptop with about 6 GB of usable memory.
 
@@ -91,13 +91,17 @@ We build a full commerce app with one person on a laptop with about 6 GB of usab
 | 11-24 | 206 | 0 | 32.9M | 328 |
 | 12-01 | 251 | 0 | 15.4M | 304 |
 | 12-08 | 94 | 364 | 32.7M | 276 |
+| 12-15 | 103 | 0 | - | 243 |
+| 12-22 (to 12-27) | 123 | 0 | - | 130 |
 
 Method: only the transcripts of the project's own folders; weeks from Tuesday 00:00 UTC; every model call counted
 once; commits are non-merge commits on main by commit date, split local versus cloud. Cloud sessions leave no
 transcript on the machine, so their tokens are not in the table.
 
 - Re-reads per local commit fell **45.0M to 15.4M (-66%)** from the first week to the last fully local week (12-01).
-- Re-reads per written token, which does not depend on commits, fell **308 to 276 (-10%)** over six weeks.
+- Re-reads per written token, which does not depend on commits, fell **308 to 130 (-58%)** over eight weeks. The last week
+  has six days, and the newer models we use since 12-22 write more per call: that is part of the drop.
+- No number per local commit from 12-15: another agent tool commits here too, and its tokens are not in these transcripts.
 - The week from 12-08 is not comparable per commit. 364 of its 458 commits came from cloud sessions whose tokens are
   not visible locally. The local sessions mostly planned, reviewed and landed that work, so local cost per commit rose
   to 32.7M. That orchestration overhead is the next thing to cut.

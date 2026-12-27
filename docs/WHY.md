@@ -3,7 +3,7 @@
 ## What you pay for
 
 Every turn, a model re-reads its whole context. Over six weeks of our own transcripts, models re-read 256 to 376
-tokens of cached context for every token they wrote, with a 97 to 99% cache hit rate. The cache works; the cost is
+tokens of cached context for every token they wrote (130 in the week of 22 December), with a 97 to 99% cache hit rate. The cache works; the cost is
 how big the context is on every turn. So the setup does three things:
 
 1. **Keeps contexts small.** Builders get a short, complete brief instead of a long conversation. A session
@@ -52,6 +52,8 @@ again. Five reviews in five weeks, each one found something new:
 | 11-24 | 206 | 0 | 32.9M | 328 |
 | 12-01 | 251 | 0 | 15.4M | 304 |
 | 12-08 | 94 | 364 | 32.7M | 276 |
+| 12-15 | 103 | 0 | - | 243 |
+| 12-22 (to 12-27) | 123 | 0 | - | 130 |
 
 Method and reading: see the README. Cloud sessions leave no local transcript, so judge cloud weeks by re-reads per
 written token. About one commit in nine is a fix, and that share has not gone down: most fixes come from review
@@ -87,6 +89,6 @@ rounds, before release.
 | Escalation | A fix that fails review twice goes one step up the ladder; the weekly review sets the starting level per kind of task |
 | Orchestrator hand-off | Between tasks, suggested from 75% of the context window |
 | Usage | The weekly limit is used to 100%, at the latest on the last day before the reset |
-| Six weeks | Re-reads per local commit 45.0M to 15.4M (-66%, to the last fully local week); per written token 308 to 276; test files 897 to 2,128 |
+| Eight weeks | Re-reads per local commit 45.0M to 15.4M (-66%, to the last fully local week); per written token 308 to 130 (-58%); test files 897 to 2,128 |
 
 Start with these, then let your weekly review move them.
