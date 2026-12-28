@@ -3,9 +3,9 @@
 **Never waste expensive Claude tokens again.**
 
 Most of a Claude Code bill is not the code it writes. It is the context it re-reads: for every token our models
-wrote, they used to re-read 256 to 376 tokens of context. In the week of 22 December it was 130. This setup keeps contexts small and puts the writing on cheaper
-models: one Opus orchestrator plans, parallel Sonnet builders build, fresh Opus reviewers check, and a weekly script
-shows where every token went.
+wrote, they used to re-read 256 to 376 tokens of context. In the week of 22 December it was 130. This setup keeps contexts small and lets
+one Opus orchestrator pick the right model for each task: Sonnet for small, clear fixes, Opus for larger or risky work,
+Haiku for searching. Fresh Opus reviewers check, and a weekly script shows where every token went.
 
 ## Install
 
@@ -42,6 +42,20 @@ node weekly-usage.mjs <part-of-your-project-folder-name> 2
 The `2` starts weeks on Tuesday, when the plan's weekly limit resets. Run it inside your git repo to get the commit
 columns (local versus cloud commits). Read-only: it never prints message text.
 
+## Which model for what
+
+We gave Sonnet 5.6 and Opus 5.6 the same 20 tasks from our own codebase.
+
+| Kind of task | Model that builds | What we measured |
+|---|---|---|
+| Small, clear fix with a test | Sonnet, medium | Both solved 10 of 10. $0.30 against $0.67 per task |
+| Larger task with several parts | Opus, medium | Blind grade 8.9 against 7.2 for Sonnet at medium, and 8.1 against 6.1 for Sonnet at xhigh |
+| Money, sign-in, customer data, migrations | Opus, medium, and a separate Opus reviewer | Our choice, not tested apart |
+
+Both models passed our hidden tests on every larger task. Only a review without model names showed the difference, so
+every builder here gets a separate reviewer. This is one codebase and one run per task: a direction, not proof. All
+numbers, the method and what went wrong: [docs/MODEL-TEST-2026-12.md](docs/MODEL-TEST-2026-12.md).
+
 ## What a heavy start cost us
 
 Without a `tools:` list, a subagent inherits nearly all tools of your session, connected MCP servers included. It re-reads
@@ -70,7 +84,9 @@ Does an agent stay smaller until the end?
 - **Haiku: too few new runs to say.**
 - **Opus: no.** Builders ended about the same as before and reviewers higher, because they read more.
 
-We have not yet proven a lower cost per finished task. We are measuring that now.
+We have not proven a lower cost per finished task. In our [model test](docs/MODEL-TEST-2026-12.md) a full team cost three
+times as much as one Opus builder on five larger tasks, for about the same grade. So the orchestrator now starts with the
+smallest setup that fits: one builder, and more only when parts can run side by side or the work is risky.
 
 Measure your own week, read-only:
 
@@ -118,7 +134,7 @@ Why each part exists, the weekly reviews that shaped it, and the mistakes we mad
 you
  └── orchestrator        one chat, Opus, high effort. Plans, briefs, lands, reports. Never builds.
       ├── lead chat A    one separate session per task, in its own git worktree
-      │    ├── builder   Sonnet, medium effort (Opus medium when risky), in parallel, split by file set
+      │    ├── builder   Sonnet medium for small, clear fixes; Opus medium for larger or risky work
       │    ├── searcher  Haiku, medium effort, reads code and docs, returns conclusions
       │    └── reviewer  Opus, high effort (xhigh for money and security), fresh context
       └── lead chat B    at most two at once
@@ -126,7 +142,7 @@ you
 
 | Part | What it does |
 |---|---|
-| `agents/` | Builder (Sonnet, medium), searcher and researcher (Haiku, medium), reviewer (Opus, high), each with only the tools it needs |
+| `agents/` | Builder (Sonnet, medium, or Opus when the brief says so), searcher and researcher (Haiku, medium), reviewer (Opus, high), each with only the tools it needs |
 | `skills/` | Review loop with a stop rule, landing, measure-and-keep optimisation, closeout, setup |
 | `template/AGENTS.md` | One short rule set that every session actually loads (via `CLAUDE.md`) |
 | `template/scripts/heavy-run.sh` | Job queue: heavy jobs wait for a slot and enough free memory |
@@ -144,15 +160,15 @@ Sometimes they do. A cheap model that needs ten rounds costs more than a strong 
 setup does not trust the cheap model; it checks it, and it keeps the data:
 
 - **The thinking runs on Opus at high effort.** The orchestrator plans and briefs; an Opus reviewer with a fresh context
-  checks every change before it lands. Only the writing runs on Sonnet.
+  checks every change before it lands. Sonnet only writes the small, clear fixes.
 - **The review loop has a stop rule.** No high finding and at most one medium, three rounds at most. Before that rule,
   our reviews ran 7 to 11 rounds.
 - **A fix that fails review twice goes one step up a ladder:** Sonnet medium, Opus medium, Opus xhigh, then the owner.
   The closeout records every step.
-- **The defaults come from Anthropic's benchmarks,** with sources, in
+- **The defaults come from our own test and Anthropic's benchmarks,** with sources, in
   [`model-routing.md`](template/docs/workflow/model-routing.md). On FrontierCode 2.0, Sonnet 5.6 at medium scores 47%
-  for $0.59 per run and Opus 5.6 at medium 56% for $1.35. So Sonnet builds the normal work and Opus the risky work;
-  Sonnet at xhigh costs more than Opus at medium and scores lower.
+  for $0.59 per run and Opus 5.6 at medium 56% for $1.35. Sonnet at xhigh costs
+  more than Opus at medium there and scores lower. In our own test it cost less before repairs, and also scored lower.
 - **Your own data moves them from there.** That is the loop below.
 
 ### The loop: how the orchestrator learns which level each task needs

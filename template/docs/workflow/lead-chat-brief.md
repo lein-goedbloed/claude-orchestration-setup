@@ -6,7 +6,8 @@ Scope: <folders and files you may change>. Not: <what you may not touch>.
 Known: <facts already established, with file:line or data>. Ruled out: <what was tried>.
 
 How:
-- You are a lead chat. Split the work by file set. Builders: the `builder` agent, in parallel. Searching: the
+- You are a lead chat. Start with one `builder` agent; use more, split by file set, only when parts can really run side
+  by side. Searching: the
   `searcher` agent. You check their work; you do not build large parts yourself.
 - Before each wave: check free memory and the queue log. One builder per 0.7 GB free, at most three.
 - Every heavy job through `scripts/heavy-run.sh`, in the foreground.

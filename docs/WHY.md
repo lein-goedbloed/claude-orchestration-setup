@@ -8,7 +8,8 @@ how big the context is on every turn. So the setup does three things:
 
 1. **Keeps contexts small.** Builders get a short, complete brief instead of a long conversation. A session
    finishes its task; the next unrelated task gets a new session. Searches come back as conclusions, not file dumps.
-2. **Puts the writing on cheaper models.** Sonnet builds, Haiku searches. Opus plans and reviews, where judgement pays.
+2. **Gives each task the right model.** Sonnet builds small, clear fixes, Opus builds larger and risky work, Haiku
+   searches. Opus plans and reviews. Why: [our model test](MODEL-TEST-2026-12.md).
 3. **Stops waking models for nothing.** Code watches the machine and the jobs; a model is only called when a
    judgement is needed.
 
@@ -85,7 +86,7 @@ rounds, before release.
 | Guard | Alarm under 0.3 GB free twice in a row |
 | Review loop | Stop at no high and at most one medium; three rounds at most |
 | Orchestrator | Opus, high effort |
-| Effort | Builder Sonnet medium (Opus medium when risky), searcher Haiku medium, reviewer Opus high (xhigh for money and security) |
+| Effort | Builder Sonnet medium for small, clear fixes, Opus medium for larger or risky work, searcher Haiku medium, reviewer Opus high (xhigh for money and security) |
 | Escalation | A fix that fails review twice goes one step up the ladder; the weekly review sets the starting level per kind of task |
 | Orchestrator hand-off | Between tasks, suggested from 75% of the context window |
 | Usage | The weekly limit is used to 100%, at the latest on the last day before the reset |

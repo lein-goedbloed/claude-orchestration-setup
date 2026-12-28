@@ -83,7 +83,7 @@ Each check must pass; report the result of every one.
 7. Hook check: start a general-purpose subagent; the agent allowlist must refuse it and name the allowed agents. Then
    pipe `{"hook_event_name":"UserPromptSubmit","transcript_path":"<this session's .jsonl>"}` into
    `node scripts/hooks/context-guard.mjs` with `CONTEXT_WARN=0`: it must print the context share.
-8. Loop check: ask the new session which model and effort a risky builder gets and what the escalation ladder is. It
+8. Loop check: ask the new session which model and effort a small fix, a larger task and a risky build get, and what the escalation ladder is. It
    must answer from `docs/workflow/model-routing.md`, and `docs/workflow/closeouts.md` must exist.
 9. Run `sleep 5` as a background command: note whether the session is told when it exits. If not, tell the user the
    guard must be checked by hand after an alert.

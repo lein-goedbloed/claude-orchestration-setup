@@ -11,7 +11,7 @@
     {
       "name": "orchestration-setup",
       "source": "./",
-      "description": "One Opus orchestrator, parallel Sonnet builders, fresh Opus reviewers, a memory-safe job queue and a weekly token measurement."
+      "description": "One Opus orchestrator that picks the right model for each task, fresh Opus reviewers, a memory-safe job queue and a weekly token measurement."
     }
   ]
 }

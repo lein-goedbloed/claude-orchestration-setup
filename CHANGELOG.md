@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.8.0 (2026-12-29)
+
+1. New default, from our own test on 20 tasks: Sonnet at medium builds small, clear fixes; Opus at medium builds larger
+   tasks and risky work. Before, Sonnet built everything that was not risky. Results, method and limits:
+   `docs/MODEL-TEST-2026-12.md`.
+2. Smallest setup first: one builder and one reviewer, more builders only when the parts can really run side by side. A
+   full team cost three times as much as one Opus builder on five larger tasks, for about the same grade.
+3. README: which model for what, with the numbers.
+
 ## v1.7.0 (2026-12-23)
 
 1. Lean start: `scripts/session-start-check.mjs` shows what a new session loads before any work and which of those tools

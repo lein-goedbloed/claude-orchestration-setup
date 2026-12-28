@@ -2,22 +2,35 @@
 
 The orchestrator reads this file before every brief and names the model and effort for each role in it. The weekly
 review changes it from your closeouts, so the setup learns which level each kind of task really needs. Defaults come
-from the benchmarks below. Your own data overrides them.
+from our own test and the benchmarks below. Your own data overrides them.
 
 ## Defaults
 
 | Role | Model | Effort | Set in |
 |---|---|---|---|
 | Orchestrator | Opus 5.6 | high | `/effort high` in the orchestrator chat |
-| Builder | Sonnet 5.6 | medium | `agents/builder.md` |
-| Builder, risky (money, sign-in, data isolation, migrations, critical path) | Opus 5.6 | medium | the brief says so; the lead chat starts the builder with the Agent tool's `model: opus` and `effort: medium`, which override the agent file |
+| Builder, small and clear: one place, the wanted result is known, a test checks it | Sonnet 5.6 | medium | `agents/builder.md` |
+| Builder, larger (several parts, or the approach is still open) or risky (money, sign-in, data isolation, migrations, critical path) | Opus 5.6 | medium | the brief says so; the lead chat starts the builder with the Agent tool's `model: opus` and `effort: medium`, which override the agent file |
 | Searcher | Haiku 5.5 | medium | `agents/searcher.md` |
 | Reviewer | Opus 5.6 | high | `agents/reviewer.md` |
 | Reviewer, money, security, data isolation | Opus 5.6 | xhigh | the brief says so; start the reviewer with the Agent tool's `effort: xhigh` |
 
-Why a risky build goes to Opus at medium and not to Sonnet at a higher effort: on FrontierCode 2.0, Opus 5.6 at medium
-scores 56% for $1.35 per run. Sonnet 5.6 needs xhigh to reach 52%, for $1.61. Sonnet at medium (47% for $0.59) stays
-the default for everything else: less than half the price, and a reviewer checks the result.
+In doubt between small and larger: take larger.
+
+Why (our own test on 20 tasks, December 2026, one run per task, a direction and not proof):
+
+| Tasks | Sonnet 5.6 | Opus 5.6, medium |
+|---|---|---|
+| 10 small fixes with a clear brief | medium: 10 of 10 solved, $0.30 per task | 10 of 10 solved, $0.67 per task |
+| 5 larger tasks | medium: blind grade 7.2, $13.53 with one repair round | 8.9, $22.95, no repair round |
+| 5 other larger tasks | xhigh: blind grade 6.1, $20.76 before repairs | 8.1, $30.24 before repairs |
+
+Both models passed the hidden tests on the larger tasks; only the review showed the difference. So a green test is no
+reason to skip the reviewer. Method and limits: `docs/MODEL-TEST-2026-12.md` in the setup repo. The benchmark points the
+same way: on FrontierCode 2.0 Opus at medium scores 56% for $1.35 per run, Sonnet at xhigh 52% for $1.61.
+
+**Smallest setup first.** One builder and one reviewer is the default. Start more builders only when the parts can really
+run side by side. On five larger tasks a full team cost three times as much as one Opus builder, for about the same grade.
 
 No published benchmark measures reviewing, or orchestrating a small team, per effort level. High and xhigh for those
 two roles are our choice, not a benchmark result; your closeouts test them.
@@ -124,7 +137,7 @@ Closeouts use only these words, so the weekly review can count them. Add a kind 
 The weekly review fills this table from the closeouts. A level fails for a kind of task when its work escalated, or
 when a later bug fix names it as the cause. A kind with two failures in the last four weeks starts one step up the
 ladder. A kind with no failure for three weeks starts one step lower again, never below the default. So each kind
-starts on the cheapest level that has held up in your own data; cheap is the default, and only data moves it up.
+starts on the cheapest level that has held up in your own data. The default is the one for its size and risk above.
 
 | Kind of task | Builder starts on (ladder step 1 to 3) | Since | Evidence (closeouts) |
 |---|---|---|---|
