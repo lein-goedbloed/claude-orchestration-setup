@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.8.2 (2026-12-29)
+
+1. Model test: both repaired versions checked again with the same questions. After one repair round, Sonnet's version still had
+   2 high-severity findings and Opus's had none.
+2. Model test: who did what on which effort level, why Sonnet went to xhigh in round 2, and what was built in each round.
+
 ## v1.8.1 (2026-12-29)
 
 1. The model test is complete: Sonnet's version of the last round also had its repair round. With repairs, Sonnet at xhigh

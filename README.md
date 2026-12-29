@@ -53,7 +53,7 @@ graded the ten larger tasks, on high and xhigh effort, without model names. It p
 | Larger task with several parts | Opus, medium | Neon's grade: 8.9 against 7.2 for Sonnet at medium, and 8.1 against 6.1 for Sonnet at xhigh. Opus cost less than $2 more per task, repairs included |
 | Money, sign-in, customer data, migrations | Opus, medium, and a separate Opus reviewer | Our choice, not tested apart |
 
-Both models passed our hidden tests on every larger task. After that, in the last round, Neon still found 14 serious
+Both models passed our hidden tests on every larger task. After that, in the last round, Neon still found 14 high-severity
 problems in Sonnet's version and 4 in Opus's. So every builder here gets a separate reviewer. This is one codebase and
 one run per task: a direction, not proof. All
 numbers, the method and what went wrong: [docs/MODEL-TEST-2026-12.md](docs/MODEL-TEST-2026-12.md). Run the same test on your

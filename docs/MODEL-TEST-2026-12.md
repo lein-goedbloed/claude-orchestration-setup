@@ -1,7 +1,7 @@
 # Model test, December 2026: Sonnet 5.6 or Opus 5.6 as the builder
 
-20 tasks from our own codebase (a commerce app), 22 to 29 December 2026. The ten larger tasks were graded by an independent
-reviewer from another company: Google's Gemini Neon, on high and xhigh effort, without model names.
+20 tasks from our own codebase (a commerce app), 22 to 29 December 2026. The ten larger tasks were graded by
+Google's Gemini Neon, on high and xhigh effort, without model names.
 
 ## Conclusions
 
@@ -13,8 +13,8 @@ reviewer from another company: Google's Gemini Neon, on high and xhigh effort, w
    builder, for three times the cost. Use a team when parts can really run side by side, or when risky work needs
    separate reviewers.
 
-6. **Sonnet stays cheaper after repairs, by less than $2 per larger task.** For that, Opus started with 4 serious findings
-   instead of 14.
+6. **Sonnet stays cheaper after repairs, by less than $2 per larger task.** For that, Opus started with 4 high-severity findings
+   instead of 14, and had none left after one repair round, where Sonnet still had 2.
 
 ## Results
 
@@ -43,12 +43,37 @@ on two of the five tasks and lower on three.
 | Cost of building | $20.76 | $30.24 |
 | Cost of one repair round | $11.66 | $10.90 |
 | Total | $32.42 | $41.14 |
+| Findings left after that round (high / medium / low) | 2 / 4 / 5 | 0 / 2 / 9 |
 
 Both repair rounds had the same order: close every high and medium finding and each low that is a real fault, on the same
 newer version of the code. The version we ship is the Opus one; it had a second, smaller round after that, to about $44.
-Sonnet's repairs include about $0.50 for a pause at a usage limit. The grades and findings above are from before the repairs.
+Sonnet's repairs include about $0.50 for a pause at a usage limit. Neon's grades and findings
+are from before the repairs. After them, a fresh Claude reviewer (Opus, xhigh) checked each version with the same questions:
+that is the last row. We read both high findings in the code. Both were in database changes: one is stopped by our landing
+check, the other would have held up incoming messages for a short moment.
 
 Costs are API list prices. On a subscription you do not get this bill, you reach your limit sooner.
+
+## Who did what, on which level
+
+| Job | Model and effort |
+|---|---|
+| Briefs and hidden tests, handing out the tasks | Opus 5.6, high |
+| Building, small fixes and round 1 | Sonnet 5.6, medium and Opus 5.6, medium |
+| Building, round 2 | Sonnet 5.6, xhigh and Opus 5.6, medium |
+| Blind grades, round 1 | Gemini Neon, xhigh for the two builders, high for the team (two days later) |
+| Blind grades, round 2 | Five fresh Gemini Neon reviewers on xhigh, one per task, led by Neon on high |
+| Check after the repairs of round 2 | A fresh Opus 5.6, xhigh |
+
+**Why Sonnet went to xhigh in round 2.** Medium is the default Anthropic advises to start with, so round 1 used it for both. Sonnet lost.
+The owner expected Sonnet to be the right builder, so round 2 gave it a better chance: in FrontierCode 2.0 Sonnet 5.6 goes from
+46.6% on medium to 52.1% on xhigh, and max adds nothing. Opus 5.6 hardly moves (56.0% to 57.6%, for 2.3 times the price), so it
+stayed on medium. The two rounds had different tasks: compare grades within a round, not between rounds.
+
+**What was built.** Round 1: erase raw customer messages when a shop leaves; limits on typed input; one trace number per sent
+message; the same amounts on the quote PDF and the order page; open source licences with the app. Round 2: check what 45 server
+functions receive; refuse chat files that can run code; report a nightly job that keeps failing; tell an old tab there is a new
+version; a daily limit on AI cost per shop.
 
 ## How we tested
 
@@ -63,7 +88,7 @@ Costs are API list prices. On a subscription you do not get this bill, you reach
   builders. The reading order changed per task. In round 1 the single builders were graded on xhigh and the team on high. In
   round 2 Neon led on high, with five fresh reviewers on xhigh, one per task. A ready-made version of the brief is in
   [BLIND-REVIEW-BRIEF.md](BLIND-REVIEW-BRIEF.md).
-- We checked the serious findings in the code. In round 1, Opus went from 2 medium findings to none and Sonnet from 4
+- We checked the high-severity findings in the code. In round 1, Opus went from 2 medium findings to none and Sonnet from 4
   high to none, with 7 medium left. A reviewer is a second opinion, not the truth.
 
 ## What the tests missed, one example
