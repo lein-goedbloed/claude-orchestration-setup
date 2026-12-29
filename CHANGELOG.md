@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.8.3 (2026-12-29)
+
+1. Model test, correction: one hidden database test of round 2 failed on both versions because it looked in the wrong place, and
+   was judged by hand. The page said "all passed". The conclusions do not change.
+2. Model test: Opus once used a subagent, and the cost gap before and after repairs is written out.
+
 ## v1.8.2 (2026-12-29)
 
 1. Model test: both repaired versions checked again with the same questions. After one repair round, Sonnet's version still had

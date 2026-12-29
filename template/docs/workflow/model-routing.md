@@ -26,7 +26,7 @@ Gemini Neon on high and xhigh effort):
 | 5 larger tasks | medium: blind grade 7.2, $13.53 with one repair round | 8.9, $22.95, no repair round |
 | 5 other larger tasks | xhigh: blind grade 6.1, $32.42 with one repair round | 8.1, $41.14 with one repair round |
 
-Both models passed the hidden tests on the larger tasks; only the review showed the difference. So a green test is no
+The hidden tests could not tell the two models apart on the larger tasks; only the review did. So a green test is no
 reason to skip the reviewer. Method and limits: `docs/MODEL-TEST-2026-12.md` in the setup repo. The benchmark points the
 same way: on FrontierCode 2.0 Opus at medium scores 56% for $1.35 per run, Sonnet at xhigh 52% for $1.61.
 

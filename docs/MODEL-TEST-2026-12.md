@@ -8,7 +8,7 @@ Google's Gemini Neon, on high and xhigh effort, without model names.
 1. **Small, clear task with a test behind it: Sonnet, medium.** Both models solved 10 of 10; Sonnet cost less than half.
 2. **Larger task with several parts: Opus, medium.** Gemini Neon preferred Opus on 10 of 10, blind.
 3. **More effort did not close the gap.** Sonnet at xhigh scored 6.1 against 8.1 for Opus at medium.
-4. **Hidden tests alone are not enough.** Both models passed them on every larger task. The review found the difference.
+4. **Hidden tests alone are not enough.** They could not tell the two models apart. The review found the difference.
 5. **Use the smallest setup that does the job.** On five larger tasks a full team scored about the same as one Opus
    builder, for three times the cost. Use a team when parts can really run side by side, or when risky work needs
    separate reviewers.
@@ -39,14 +39,14 @@ on two of the five tasks and lower on three.
 |---|---|---|
 | Blind grade, 1 to 10 | 6.1 | 8.1 |
 | Findings as graded (high / medium / low) | 14 / 22 / 11 | 4 / 14 / 23 |
-| Hidden tests | all passed | all passed |
+| Hidden tests | all passed but one, which looked in the wrong place | the same |
 | Cost of building | $20.76 | $30.24 |
 | Cost of one repair round | $11.66 | $10.90 |
 | Total | $32.42 | $41.14 |
 | Findings left after that round (high / medium / low) | 2 / 4 / 5 | 0 / 2 / 9 |
 
 Both repair rounds had the same order: close every high and medium finding and each low that is a real fault, on the same
-newer version of the code. The version we ship is the Opus one; it had a second, smaller round after that, to about $44.
+newer version of the code. The gap in cost went from 31% ($20.76 against $30.24) to 21% ($32.42 against $41.14). The version we ship is the Opus one; it had a second, smaller round after that, to about $44.
 Sonnet's repairs include about $0.50 for a pause at a usage limit. Neon's grades and findings
 are from before the repairs. After them, a fresh Claude reviewer (Opus, xhigh) checked each version with the same questions:
 that is the last row. We read both high findings in the code. Both were in database changes: one is stopped by our landing
@@ -100,6 +100,11 @@ later, while writing this down.
 
 ## What went wrong in the test
 
+- One hidden database test of round 2 (failing nightly jobs) failed on both versions as it was written: it searched for the
+  result in one fixed place, and each model had put it somewhere else. Of its six checks, one failed on Sonnet's version
+  and three on Opus's. Opus, as the lead, read the result by hand: on both, the failing and the stopped job show by name.
+  Until v1.8.2 this page said "all passed". That was not exact.
+- The builders had to work without subagents. Opus used one once, to read a page with file limits. Its cost is counted.
 - One small task had a wrong answer key and was replaced. One key and one hidden test were repaired, the same way for both.
 - One Sonnet run started at the wrong effort level. We threw it away and started again.
 - One of Sonnet's repairs in round 1 brought in a new fault, which the database check stopped.
