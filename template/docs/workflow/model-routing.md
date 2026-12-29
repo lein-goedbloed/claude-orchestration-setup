@@ -17,13 +17,14 @@ from our own test and the benchmarks below. Your own data overrides them.
 
 In doubt between small and larger: take larger.
 
-Why (our own test on 20 tasks, December 2026, one run per task, a direction and not proof):
+Why (our own test on 20 tasks, December 2026, one run per task, a direction and not proof; the larger tasks graded blind by
+Gemini Neon on high and xhigh effort):
 
 | Tasks | Sonnet 5.6 | Opus 5.6, medium |
 |---|---|---|
 | 10 small fixes with a clear brief | medium: 10 of 10 solved, $0.30 per task | 10 of 10 solved, $0.67 per task |
 | 5 larger tasks | medium: blind grade 7.2, $13.53 with one repair round | 8.9, $22.95, no repair round |
-| 5 other larger tasks | xhigh: blind grade 6.1, $20.76 before repairs | 8.1, $30.24 before repairs |
+| 5 other larger tasks | xhigh: blind grade 6.1, $32.42 with one repair round | 8.1, $41.14 with one repair round |
 
 Both models passed the hidden tests on the larger tasks; only the review showed the difference. So a green test is no
 reason to skip the reviewer. Method and limits: `docs/MODEL-TEST-2026-12.md` in the setup repo. The benchmark points the

@@ -44,17 +44,20 @@ columns (local versus cloud commits). Read-only: it never prints message text.
 
 ## Which model for what
 
-We gave Sonnet 5.6 and Opus 5.6 the same 20 tasks from our own codebase.
+We gave Sonnet 5.6 and Opus 5.6 the same 20 tasks from our own codebase. Claude did not grade Claude: Google's Gemini Neon
+graded the ten larger tasks, on high and xhigh effort, without model names. It picked Opus 10 out of 10 times.
 
 | Kind of task | Model that builds | What we measured |
 |---|---|---|
 | Small, clear fix with a test | Sonnet, medium | Both solved 10 of 10. $0.30 against $0.67 per task |
-| Larger task with several parts | Opus, medium | Blind grade 8.9 against 7.2 for Sonnet at medium, and 8.1 against 6.1 for Sonnet at xhigh |
+| Larger task with several parts | Opus, medium | Neon's grade: 8.9 against 7.2 for Sonnet at medium, and 8.1 against 6.1 for Sonnet at xhigh. Opus cost less than $2 more per task, repairs included |
 | Money, sign-in, customer data, migrations | Opus, medium, and a separate Opus reviewer | Our choice, not tested apart |
 
-Both models passed our hidden tests on every larger task. Only a review without model names showed the difference, so
-every builder here gets a separate reviewer. This is one codebase and one run per task: a direction, not proof. All
-numbers, the method and what went wrong: [docs/MODEL-TEST-2026-12.md](docs/MODEL-TEST-2026-12.md).
+Both models passed our hidden tests on every larger task. After that, in the last round, Neon still found 14 serious
+problems in Sonnet's version and 4 in Opus's. So every builder here gets a separate reviewer. This is one codebase and
+one run per task: a direction, not proof. All
+numbers, the method and what went wrong: [docs/MODEL-TEST-2026-12.md](docs/MODEL-TEST-2026-12.md). Run the same test on your
+own code with our brief: [docs/BLIND-REVIEW-BRIEF.md](docs/BLIND-REVIEW-BRIEF.md).
 
 ## What a heavy start cost us
 
@@ -168,7 +171,8 @@ setup does not trust the cheap model; it checks it, and it keeps the data:
 - **The defaults come from our own test and Anthropic's benchmarks,** with sources, in
   [`model-routing.md`](template/docs/workflow/model-routing.md). On FrontierCode 2.0, Sonnet 5.6 at medium scores 47%
   for $0.59 per run and Opus 5.6 at medium 56% for $1.35. Sonnet at xhigh costs
-  more than Opus at medium there and scores lower. In our own test it cost less before repairs, and also scored lower.
+  more than Opus at medium there and scores lower. In our own test it cost less, also after repairs, and
+  scored lower.
 - **Your own data moves them from there.** That is the loop below.
 
 ### The loop: how the orchestrator learns which level each task needs

@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.8.1 (2026-12-29)
+
+1. The model test is complete: Sonnet's version of the last round also had its repair round. With repairs, Sonnet at xhigh
+   cost $32.42 and Opus at medium $41.14 for the same five tasks.
+2. The reviewer has a name: Google's Gemini Neon, on high and xhigh effort, graded the larger tasks without model names.
+3. New `docs/BLIND-REVIEW-BRIEF.md`: the brief to run the same test on your own code.
+
 ## v1.8.0 (2026-12-29)
 
 1. New default, from our own test on 20 tasks: Sonnet at medium builds small, clear fixes; Opus at medium builds larger

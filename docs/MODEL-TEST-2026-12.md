@@ -1,18 +1,20 @@
 # Model test, December 2026: Sonnet 5.6 or Opus 5.6 as the builder
 
-20 tasks from our own codebase (a commerce app), 22 to 28 December 2026.
+20 tasks from our own codebase (a commerce app), 22 to 29 December 2026. The ten larger tasks were graded by an independent
+reviewer from another company: Google's Gemini Neon, on high and xhigh effort, without model names.
 
 ## Conclusions
 
 1. **Small, clear task with a test behind it: Sonnet, medium.** Both models solved 10 of 10; Sonnet cost less than half.
-2. **Larger task with several parts: Opus, medium.** A blind review preferred Opus on 10 of 10.
+2. **Larger task with several parts: Opus, medium.** Gemini Neon preferred Opus on 10 of 10, blind.
 3. **More effort did not close the gap.** Sonnet at xhigh scored 6.1 against 8.1 for Opus at medium.
 4. **Hidden tests alone are not enough.** Both models passed them on every larger task. The review found the difference.
 5. **Use the smallest setup that does the job.** On five larger tasks a full team scored about the same as one Opus
    builder, for three times the cost. Use a team when parts can really run side by side, or when risky work needs
    separate reviewers.
 
-This is a direction, not proof: one codebase, one run per task.
+6. **Sonnet stays cheaper after repairs, by less than $2 per larger task.** For that, Opus started with 4 serious findings
+   instead of 14.
 
 ## Results
 
@@ -38,8 +40,13 @@ on two of the five tasks and lower on three.
 | Blind grade, 1 to 10 | 6.1 | 8.1 |
 | Findings as graded (high / medium / low) | 14 / 22 / 11 | 4 / 14 / 23 |
 | Hidden tests | all passed | all passed |
-| Cost before repairs | $20.76 | $30.24 |
-| Cost with repairs | not repaired | about $44 |
+| Cost of building | $20.76 | $30.24 |
+| Cost of one repair round | $11.66 | $10.90 |
+| Total | $32.42 | $41.14 |
+
+Both repair rounds had the same order: close every high and medium finding and each low that is a real fault, on the same
+newer version of the code. The version we ship is the Opus one; it had a second, smaller round after that, to about $44.
+Sonnet's repairs include about $0.50 for a pause at a usage limit. The grades and findings above are from before the repairs.
 
 Costs are API list prices. On a subscription you do not get this bill, you reach your limit sooner.
 
@@ -52,8 +59,10 @@ Costs are API list prices. On a subscription you do not get this bill, you reach
 - Both models got the same brief, word for word, and the same starting commit.
 - The hidden tests were written before any result was read. In round 1 we ran them on the starting code first: 7 of 22
   passed there, 22 of 22 after the work. No builder saw them.
-- An AI from another company graded the work without model names: correct, complete, safe, simple, tested. The
-  reading order changed per task.
+- **Gemini Neon graded the work without model names**: correct, complete, safe, simple, tested, 100 grades for the two
+  builders. The reading order changed per task. In round 1 the single builders were graded on xhigh and the team on high. In
+  round 2 Neon led on high, with five fresh reviewers on xhigh, one per task. A ready-made version of the brief is in
+  [BLIND-REVIEW-BRIEF.md](BLIND-REVIEW-BRIEF.md).
 - We checked the serious findings in the code. In round 1, Opus went from 2 medium findings to none and Sonnet from 4
   high to none, with 7 medium left. A reviewer is a second opinion, not the truth.
 
@@ -74,8 +83,8 @@ later, while writing this down.
 ## What it does not show
 
 - Whether the same holds for your code. Do the test below.
-- What Sonnet's round 2 would have cost when finished. We did not repair it.
 - Anything about vague tasks, or about reviewing and planning. Those levels are still our own choice.
+- One codebase, one run per task: a direction, not proof.
 - Full neutrality: the briefs and hidden tests were written with Opus, which may have helped Opus a little.
 
 ## Do it yourself
@@ -83,4 +92,5 @@ later, while writing this down.
 1. Pick five tasks you finished before.
 2. Go back to the code from before the change.
 3. Give two models the same brief.
-4. Run your tests, then let a fresh model review both versions without names.
+4. Run your tests, then let a fresh model review both versions without names, best of all one from another company. Use
+   [BLIND-REVIEW-BRIEF.md](BLIND-REVIEW-BRIEF.md).
